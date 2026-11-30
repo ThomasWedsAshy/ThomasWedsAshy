@@ -674,46 +674,6 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
 #audio-btn.on i:nth-child(3) { animation-delay: 0.44s; }
 @keyframes eq { to { height: 20px; } }
 
-/* Studio Pitch & Media Drawer (Bottom-Left) */
-#studio-toggle {
-  position: fixed; left: 18px; bottom: 18px; z-index: 85;
-  width: 42px; height: 42px; border-radius: 50%;
-  border: 1px solid rgba(216, 180, 104, 0.42); background: rgba(9, 22, 18, 0.82);
-  color: var(--gold-3); font-size: 1.05rem; cursor: pointer;
-  display: grid; place-items: center; backdrop-filter: blur(8px);
-  transition: transform 0.25s, border-color 0.25s;
-}
-#studio-toggle:hover { transform: rotate(35deg); border-color: var(--gold-3); }
-
-#studio-drawer {
-  position: fixed; left: 18px; bottom: 70px; z-index: 85;
-  width: min(90vw, 330px); padding: 1.15rem; border-radius: 16px;
-  background: rgba(9, 22, 18, 0.94); backdrop-filter: blur(14px);
-  border: 1px solid rgba(216, 180, 104, 0.45);
-  box-shadow: 0 22px 50px rgba(0,0,0,0.72);
-  display: grid; gap: 0.75rem;
-  opacity: 0; transform: translateY(14px) scale(0.95); pointer-events: none;
-  transition: opacity 0.25s, transform 0.25s;
-}
-#studio-drawer.open { opacity: 1; transform: none; pointer-events: auto; }
-#studio-drawer h4 {
-  font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.22em;
-  text-transform: uppercase; color: var(--gold-2);
-}
-#studio-drawer input[type="text"] {
-  width: 100%; padding: 0.52rem 0.75rem; border-radius: 8px;
-  border: 1px solid rgba(216, 180, 104, 0.4); background: rgba(0,0,0,0.35);
-  color: var(--ivory); font-size: 0.86rem;
-}
-.studio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
-.studio-moods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
-.st-btn {
-  padding: 0.5rem 0.55rem; border-radius: 8px; border: 1px solid rgba(216, 180, 104, 0.38);
-  background: rgba(216, 180, 104, 0.08); color: var(--gold-3); font-size: 0.75rem;
-  cursor: pointer; text-align: center; transition: background 0.2s;
-}
-.st-btn:hover, .st-btn.active { background: rgba(216, 180, 104, 0.28); border-color: var(--gold-3); }
-
 /* Toast */
 #toast {
   position: fixed; left: 50%; bottom: 26px; z-index: 100;
@@ -771,8 +731,6 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
     border-radius:999px; background:rgba(7,17,14,.78); backdrop-filter:blur(12px); max-width:calc(100vw - 110px); }
   .rail-item { padding:.35rem; } .rail-dot { width:8px; height:8px; }
   #audio-btn { right:12px; bottom:14px; width:46px; height:46px; }
-  #studio-toggle { left:12px; bottom:14px; width:42px; height:42px; }
-  #studio-drawer { left:10px; bottom:66px; width:min(92vw,350px); max-height:70svh; overflow:auto; }
   #toast { width:max-content; max-width:calc(100vw - 28px); white-space:normal; text-align:center; bottom:130px; }
   .btn-gold, .btn-ghost, .btn-enter, .btn-note, .strip-handle { min-height:44px; }
   #intro-ui { padding:2rem 1rem 2.5rem; }
@@ -782,6 +740,41 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
   .intro-prompt { max-width:310px; font-size:1.08rem; }
 }
 @media (max-width:380px) { .gallery-grid { gap:.5rem; } .flap-board { gap:.45rem; } .flap-housing { width:60px; height:74px; } }
+
+
+/* =========================================================================
+   PREMIUM MOBILE-FIRST INVITATION INTRO (visual-only; 3D choreography untouched)
+   ========================================================================= */
+#intro-ui {
+  inset: 0; height: 100svh; min-height: 540px; box-sizing: border-box;
+  display: grid; grid-template-rows: auto 1fr auto; align-items: start; justify-items: center;
+  padding: clamp(1.35rem, 5.5svh, 3.5rem) clamp(1rem, 4vw, 2rem) max(1.5rem, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 50% 45%, rgba(5,12,10,.04) 20%, rgba(5,12,10,.48) 100%);
+}
+.intro-top { width:100%; max-width:650px; padding-top:clamp(.4rem,2svh,1.5rem); }
+.intro-kicker { font-size:clamp(.58rem,2.3vw,.78rem); letter-spacing:clamp(.18em,.7vw,.34em); margin:0 0 .7rem; }
+.intro-guest { font-size:clamp(2.15rem,8.5vw,4rem); margin:.15rem 0 .45rem; line-height:1.08; }
+.intro-couple { font-size:clamp(.62rem,2.5vw,.88rem); letter-spacing:clamp(.12em,.5vw,.25em); margin:.5rem 0 0; line-height:1.6; }
+.intro-bottom { align-self:end; width:min(100%, 440px); gap:.85rem; padding-bottom:clamp(1rem,3svh,2rem); }
+.intro-prompt { max-width:300px; font-size:clamp(.88rem,3.3vw,1.12rem); line-height:1.55; letter-spacing:.025em; margin:0; color:rgba(246,227,180,.84); }
+.btn-enter { min-height:54px; width:min(100%,320px); padding:.9rem 1.8rem; font-size:.72rem; letter-spacing:.24em; box-shadow:0 10px 28px rgba(0,0,0,.42), 0 0 18px rgba(216,180,104,.2); }
+@media (max-width:760px) {
+  #intro-ui { padding-left:1.15rem; padding-right:1.15rem; padding-top:max(1.6rem, env(safe-area-inset-top)); padding-bottom:max(1.25rem, env(safe-area-inset-bottom)); }
+  .intro-top { padding-top:1.5svh; }
+  .intro-kicker { margin-bottom:.45rem; }
+  .intro-guest { font-size:clamp(2rem,9vw,3rem); }
+  .intro-couple { max-width:95%; margin-inline:auto; }
+  .intro-bottom { padding-bottom:clamp(1.2rem,5svh,2.6rem); }
+  .intro-prompt { max-width:270px; font-size:.94rem; }
+  .btn-enter { width:min(92%,300px); min-height:56px; font-size:.74rem; }
+}
+@media (max-height:700px) and (max-width:760px) {
+  #intro-ui { padding-top:1rem; padding-bottom:1rem; }
+  .intro-top { padding-top:.5rem; }
+  .intro-kicker { margin-bottom:.3rem; } .intro-guest { font-size:2rem; }
+  .intro-couple { font-size:.58rem; } .intro-bottom { gap:.5rem; padding-bottom:.8rem; }
+  .intro-prompt { font-size:.82rem; } .btn-enter { min-height:48px; }
+}
 
 </style>
 </head>
@@ -828,7 +821,7 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
     <p class="intro-couple" id="intro-couple">THOMAS &amp; ASHY · 16 JANUARY 2027</p>
   </div>
   <div class="intro-bottom">
-    <p class="intro-prompt" id="intro-prompt">Drag to inspect the ring · Tap or Click the Diamond to Enter</p>
+    <p class="intro-prompt" id="intro-prompt">A moment made for you · Touch to begin</p>
     <button type="button" class="btn-enter" id="btn-open-invite">Open Invitation</button>
   </div>
 </div>
@@ -985,28 +978,6 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
 
 <!-- AUDIO EQUALIZER BUTTON -->
 <button id="audio-btn" type="button" aria-label="Toggle music" title="Toggle ambient music"><i></i><i></i><i></i></button>
-
-<!-- STUDIO PITCH & MEDIA DRAWER -->
-<button id="studio-toggle" type="button" aria-label="Studio Pitch & Media Controls" title="Studio Pitch & Media">✦</button>
-<div id="studio-drawer" aria-label="Studio Pitch & Media Controls">
-  <h4>Studio Pitch &amp; Media</h4>
-  <input type="text" id="studio-guest" placeholder="Preview Guest Name...">
-  <div class="studio-row">
-    <label class="st-btn" for="upload-photos">Upload Photos</label>
-    <label class="st-btn" for="upload-video">Upload Flythrough Video</label>
-  </div>
-  <input type="file" id="upload-photos" accept="image/*" multiple hidden>
-  <input type="file" id="upload-video" accept="video/mp4,video/webm" hidden>
-  <div class="studio-moods">
-    <button type="button" class="st-btn active" data-mood="golden">Golden</button>
-    <button type="button" class="st-btn" data-mood="emerald">Emerald</button>
-    <button type="button" class="st-btn" data-mood="rose">Royal Rose</button>
-  </div>
-  <div class="studio-row">
-    <button type="button" class="st-btn" id="st-replay">Replay Ring Ritual</button>
-    <button type="button" class="st-btn" id="st-bg-mode">3D Sanctuary Mode</button>
-  </div>
-</div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1463,7 +1434,7 @@ const World3D = (() => {
   function triggerOpeningRitual() {
     if (introPhase !== "ring") return;
     introPhase = "dropping"; dropT = 0; doorT = 0;
-    $("intro-prompt").textContent = "Welcome to our sanctuary...";
+    $("intro-prompt").textContent = "With love, we invite you...";
     Sound.diamondChime();
     Sound.start();
     setTimeout(spawnDiamondBurst, 420);
@@ -1477,7 +1448,7 @@ const World3D = (() => {
     camera.position.set(0, 2.3, 14.5); camera.lookAt(0, 2.2, 10);
     document.body.classList.add("lock"); document.body.classList.remove("entered");
     $("intro-ui").classList.remove("hidden");
-    $("intro-prompt").textContent = "Drag to inspect the ring · Tap or Click the Diamond to Enter";
+    $("intro-prompt").textContent = "A moment made for you · Touch to begin";
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -1924,48 +1895,6 @@ addEventListener("pointermove", e => {
   });
 });
 
-// Studio Pitch & Media Drawer Controls
-const drawer = $("studio-drawer");
-$("studio-toggle").onclick = () => drawer.classList.toggle("open");
-$("studio-guest").addEventListener("input", e => applyGuest(e.target.value));
-$("st-replay").onclick = () => { drawer.classList.remove("open"); World3D.replayRitual(); };
-
-$("upload-photos").addEventListener("change", e => {
-  const files = [...e.target.files].filter(f => f.type.startsWith("image/"));
-  files.slice(0, 8).forEach((f, i) => { customPhotos[i] = URL.createObjectURL(f); });
-  renderPhotobooth();
-  renderGallery();
-  showToast(`${files.length} photo(s) live-previewed in Strip & Gallery`);
-  e.target.value = "";
-});
-
-$("upload-video").addEventListener("change", e => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  videoBg.src = URL.createObjectURL(file);
-  videoBg.load();
-  useVideoBg = true;
-  videoBg.classList.add("active");
-  $("st-bg-mode").textContent = "Video Scrub Mode";
-  showToast("Custom flythrough video active — scroll to scrub!");
-  e.target.value = "";
-});
-
-$("st-bg-mode").onclick = () => {
-  if (!videoBg.src) { showToast("Upload a flythrough .mp4/.webm first"); return; }
-  useVideoBg = !useVideoBg;
-  videoBg.classList.toggle("active", useVideoBg);
-  $("st-bg-mode").textContent = useVideoBg ? "Video Scrub Mode" : "3D Sanctuary Mode";
-};
-
-document.querySelectorAll("[data-mood]").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("[data-mood]").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    World3D.setMood(btn.dataset.mood);
-    showToast(`Lighting mood: ${btn.textContent}`);
-  };
-});
 </script>
 </body>
 </html>
