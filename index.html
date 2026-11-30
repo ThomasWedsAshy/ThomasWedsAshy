@@ -1177,6 +1177,17 @@ $("audio-btn").onclick = () => Sound.toggle();
 /* ==========================================================================
    THREE.JS 3D WEBGL SANCTUARY, SOLITAIRE RING, BUTTERFLIES & SKY LANTERNS
    ========================================================================== */
+// WebGL-safe entry fallback: if a phone/browser cannot initialize 3D, the invitation still opens.
+window.__world3dReady = false;
+const __openingFallback = document.getElementById("btn-open-invite");
+if (__openingFallback) __openingFallback.addEventListener("click", () => {
+  if (window.__world3dReady) return;
+  const overlay = document.getElementById("intro-ui");
+  if (overlay) { overlay.classList.add("opening-away"); overlay.style.transition = "opacity .9s ease"; overlay.style.opacity = "0"; }
+  document.body.classList.remove("lock"); document.body.classList.add("entered");
+  setTimeout(() => { if (overlay) { overlay.classList.add("hidden"); overlay.style.display = "none"; } }, 950);
+}, { once: true });
+
 const World3D = (() => {
   const canvas = $("webgl-canvas");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -1623,7 +1634,8 @@ const World3D = (() => {
   return { triggerOpeningRitual, replayRitual, setMood, spawnSkyLantern, getScroll: () => currentScroll };
 })();
 
-$("btn-open-invite").onclick = () => { Sound.start(); World3D.triggerOpeningRitual(); };
+window.__world3dReady = true;
+$("btn-open-invite").onclick = () => { try { Sound.start(); World3D.triggerOpeningRitual(); } catch (err) { console.warn("Opening animation unavailable; using fallback", err); document.body.classList.remove("lock"); document.body.classList.add("entered"); $("intro-ui").classList.add("hidden"); } };
 
 /* ==========================================================================
    CHAPTER 02: MECHANICAL SPLIT-FLAP COUNTDOWN
