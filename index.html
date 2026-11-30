@@ -799,7 +799,7 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
               linear-gradient(145deg, rgba(49,5,8,.72), rgba(20,7,7,.68));
   z-index: 20; isolation:isolate;
 }
-#intro-ui:before, #intro-ui:after { content:""; position:absolute; pointer-events:none; z-index:-1; width:clamp(115px,32vw,210px); aspect-ratio:1; opacity:.25; background-repeat:no-repeat; background-size:contain; filter:drop-shadow(0 12px 24px #100); }
+#intro-ui:before, #intro-ui:after { content:"";position:absolute;pointer-events:none;z-index:-1;width:clamp(115px,32vw,210px);aspect-ratio:1;opacity:.25;background-repeat:no-repeat;background-size:contain;filter:drop-shadow(0 12px 24px #100); }
 #intro-ui:before { top:3%; left:-4%; transform:rotate(-18deg); background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Cg fill="%23972a30" stroke="%23501a19" stroke-width="2"%3E%3Cellipse cx="100" cy="100" rx="52" ry="61"/%3E%3Cellipse cx="100" cy="100" rx="38" ry="48"/%3E%3Cellipse cx="100" cy="100" rx="24" ry="34"/%3E%3Cellipse cx="100" cy="100" rx="13" ry="20"/%3E%3C/g%3E%3Cpath d="M70 140 Q30 175 18 130 Q52 130 70 140 M125 140 Q160 190 175 142 Q145 132 125 140" fill="%23596c3b"/%3E%3C/svg%3E'); }
 #intro-ui:after { bottom:5%; right:-5%; transform:rotate(20deg); background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"%3E%3Cg fill="%23972a30" stroke="%23501a19" stroke-width="2"%3E%3Cellipse cx="100" cy="100" rx="52" ry="61"/%3E%3Cellipse cx="100" cy="100" rx="38" ry="48"/%3E%3Cellipse cx="100" cy="100" rx="24" ry="34"/%3E%3Cellipse cx="100" cy="100" rx="13" ry="20"/%3E%3C/g%3E%3Cpath d="M70 140 Q30 175 18 130 Q52 130 70 140 M125 140 Q160 190 175 142 Q145 132 125 140" fill="%23596c3b"/%3E%3C/svg%3E'); }
 .intro-kicker { color:#f2d9c5!important; }
@@ -824,7 +824,7 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
 /* Bespoke rose-letter opening: ring visuals are removed from the entrance experience */
 #intro-ui { display:flex!important; align-items:center!important; justify-content:center!important; padding: max(1.2rem,env(safe-area-inset-top)) 1rem max(1.3rem,env(safe-area-inset-bottom))!important; background:radial-gradient(ellipse at center,rgba(90,24,30,.28),rgba(24,4,6,.94) 76%),linear-gradient(135deg,#35070b,#200408)!important; overflow:hidden; }
 #intro-ui:before,#intro-ui:after { opacity:0!important; }
-.rose-opening { position:relative; width:min(91vw,520px); min-height:min(78svh,690px); max-height:calc(100svh - 2.6rem); overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(1.5rem,5vh,3.4rem) clamp(1.25rem,6vw,3.2rem); color:#f4e3d4; text-align:center; background:linear-gradient(145deg,rgba(246,226,202,.97),rgba(228,204,176,.96)); border:1px solid #9c7655; border-radius:3px; box-shadow:0 28px 85px rgba(0,0,0,.6),0 0 0 7px rgba(88,19,24,.42); }
+.rose-opening { position:relative; width:min(91vw,520px); min-height:min(78svh,690px); max-height:calc(100svh - 2.6rem); overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(1.5rem,5vh,3.4rem) clamp(1.25rem,6vw,3.2rem); color:#f4e3d4; text-align:center; background:linear-gradient(145deg,rgba(246,226,202,.97),rgba(228,204,176,.96)); border:1px solid #9c7655; border-radius:3px; box-shadow:0 28px 85px rgba(0,0,0,.6),0 0 0 7px rgba(88,19,24,.42); pointer-events:auto; }
 .rose-opening:before { content:'';position:absolute;inset:12px;border:1px solid rgba(95,28,31,.36);pointer-events:none; }
 .rose-opening:after { content:'❧';position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);font-size:1.8rem;color:#66734b;opacity:.75; }
 .opening-topline,.opening-label,.opening-date,.opening-bottomline { color:#593023; }
@@ -1140,14 +1140,16 @@ let guestName = (new URLSearchParams(location.search).get("guest") || decodeURIC
 
 function applyGuest(name) {
   guestName = (name || "Guest").trim().slice(0, 60);
-  $("intro-guest").textContent = "Dear " + guestName;
+  const introGuestEl = $("intro-guest");
+  if (introGuestEl) introGuestEl.textContent = "Dear " + guestName;
   $("hero-dear").textContent = "Dear " + guestName + ",";
   if (guestName !== "Guest") $("rsvp-name").value = guestName;
 }
 
 // Hydrate text & letter-by-letter hero names
 document.title = `${CONFIG.he} & ${CONFIG.she} · Wedding Invitation`;
-$("intro-couple").textContent = `${CONFIG.he.toUpperCase()} & ${CONFIG.she.toUpperCase()} · 16 JANUARY 2027`;
+const introCoupleEl = $("intro-couple");
+if (introCoupleEl) introCoupleEl.textContent = `${CONFIG.he.toUpperCase()} & ${CONFIG.she.toUpperCase()} · 16 JANUARY 2027`;
 $("hero-date").textContent = fmtDate(CONFIG.date);
 $("footer-names").textContent = `${CONFIG.he} & ${CONFIG.she}`;
 $("footer-tag").textContent = CONFIG.tag;
@@ -1884,7 +1886,7 @@ $("passes-grid").addEventListener("click", e => {
    CHAPTER 05: BLESSING LANTERNS, WAX-SEAL WHATSAPP RSVP & SHARE
    ========================================================================== */
 function releaseLanternWithWish(text) {
-  World3D.spawnSkyLantern(true);
+  try { World3D.spawnSkyLantern(true); } catch (err) { /* 3D unavailable — wish label still floats */ }
   Sound.lanternShimmer();
   const tag = document.createElement("div");
   tag.className = "floating-wish";
@@ -1894,95 +1896,82 @@ function releaseLanternWithWish(text) {
 }
 
 let guestCount = 1;
-const updateCount = d => { guestCount = Math.max(1, Math.min(10, guestCount + d)); $("g-count").textContent = guestCount; };
+const updateCount = d => {
+  guestCount = Math.max(1, Math.min(10, guestCount + d));
+  $("g-count").textContent = guestCount;
+};
 $("g-minus").onclick = () => updateCount(-1);
 $("g-plus").onclick = () => updateCount(1);
 
-$("btn-release-lantern").onclick = () => {
-  const wish = $("rsvp-wish").value.trim() || `Warmest wishes from ${$("rsvp-name").value.trim() || guestName}`;
-  releaseLanternWithWish(wish);
-  showToast("Your blessing lantern is rising into the twilight sky");
-};
+$("btn-release-lantern").onclick = () => releaseLanternWithWish($("rsvp-wish").value.trim());
 
-$("rsvp-form").onsubmit = e => {
+$("rsvp-form").addEventListener("submit", e => {
   e.preventDefault();
-  const nm = $("rsvp-name").value.trim();
-  const yes = document.querySelector('[name="attend"]:checked').value === "yes";
+  const name = $("rsvp-name").value.trim() || guestName;
+  const attending = (document.querySelector('input[name="attend"]:checked') || { value: "yes" }).value === "yes";
   const wish = $("rsvp-wish").value.trim();
+  const msg = [
+    `RSVP · ${CONFIG.he} & ${CONFIG.she}`,
+    `Name: ${name}`,
+    `Response: ${attending ? "Joyfully accepts" : "Regretfully declines"}`,
+    attending ? `Guests: ${guestCount}` : "",
+    wish ? `Wish: ${wish}` : ""
+  ].filter(Boolean).join("\n");
 
-  Sound.waxThud();
+  window.open(`https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   $("wax-stamp-badge").classList.add("stamped");
-  releaseLanternWithWish(wish || `With love from ${nm}`);
-  showToast("RSVP Sealed! Opening WhatsApp...");
-
-  const msg = `Hi! This is ${nm}. ${yes ? `I joyfully accept and will be attending with ${guestCount} guest(s)` : "I am sorry, I cannot make it"} to ${CONFIG.he} & ${CONFIG.she}'s wedding.${wish ? ` Wish: "${wish}"` : ""}`;
-  setTimeout(() => window.open(`https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"), 600);
-};
+  Sound.waxThud();
+  releaseLanternWithWish(wish || `Blessings from ${name}`);
+  showToast("Your RSVP is sealed — thank you!");
+});
 
 $("btn-share").onclick = async () => {
-  const data = { title: `${CONFIG.he} & ${CONFIG.she} · Wedding Invitation`, text: "You are cordially invited to our wedding.", url: location.href };
-  try { if (navigator.share) { await navigator.share(data); return; } } catch (_) {}
-  const ta = document.createElement("textarea");
-  ta.value = location.href; ta.style.position = "fixed"; ta.style.opacity = "0";
-  document.body.appendChild(ta); ta.select();
-  try { document.execCommand("copy"); showToast("Invitation link copied to clipboard"); } catch (_) {}
-  ta.remove();
+  const payload = {
+    title: `${CONFIG.he} & ${CONFIG.she} · Wedding Invitation`,
+    text: `Join us on ${fmtDate(CONFIG.date)}`,
+    url: location.href
+  };
+  try {
+    if (navigator.share) { await navigator.share(payload); return; }
+    await navigator.clipboard.writeText(location.href);
+    showToast("Invitation link copied to clipboard");
+  } catch (err) {
+    showToast("Copy this link to share the invitation");
+  }
 };
 
 /* ==========================================================================
-   SCROLL REVEAL, CHAPTER RAIL, 2.5D FOLIAGE PARALLAX & STUDIO PITCH DRAWER
+   CHAPTER RAIL, REVEAL OBSERVER & SCROLL PROGRESS
    ========================================================================== */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: 0.16 });
-document.querySelectorAll(".rv").forEach(el => io.observe(el));
-
-// Chapter Rail Click & Active Tracking
-const chapters = ["ch-1", "ch-2", "ch-3", "ch-4", "ch-5"].map(id => $(id));
 const railItems = [...document.querySelectorAll(".rail-item")];
-railItems.forEach(btn => {
-  btn.onclick = () => $(btn.dataset.target).scrollIntoView({ behavior: "smooth" });
-});
+const chapterSections = [...document.querySelectorAll(".chapter")];
 
-// Optional Custom Scroll-Scrubbed Video Background
-const videoBg = $("video-bg");
-let useVideoBg = false;
+railItems.forEach(btn => btn.addEventListener("click", () => {
+  const target = document.getElementById(btn.dataset.target);
+  if (target) target.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+}));
 
-addEventListener("scroll", () => {
+if ("IntersectionObserver" in window) {
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("in"); });
+  }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach(el => revealObs.observe(el));
+} else {
+  document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
+}
+
+function updateScrollUI() {
   const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-  const p = Math.max(0, Math.min(1, window.scrollY / maxS));
-  $("scroll-progress").style.transform = `scaleX(${p})`;
-
-  // Active chapter rail highlight
-  let active = 0;
-  chapters.forEach((ch, i) => {
-    if (ch.getBoundingClientRect().top <= innerHeight * 0.45) active = i;
+  $("scroll-progress").style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / maxS))})`;
+  let activeIdx = 0;
+  chapterSections.forEach((sec, i) => {
+    if (sec.getBoundingClientRect().top <= innerHeight * 0.45) activeIdx = i;
   });
-  railItems.forEach((btn, i) => btn.classList.toggle("active", i === active));
-
-  // If custom flythrough video is active, scrub its currentTime to scroll
-  if (useVideoBg && videoBg.duration) {
-    videoBg.currentTime = p * videoBg.duration;
-  }
-}, { passive: true });
-
-// 2.5D Botanical Foliage Mouse Parallax
-addEventListener("pointermove", e => {
-  if (RM) return;
-  const nx = (e.clientX / innerWidth - 0.5) * 18;
-  const ny = (e.clientY / innerHeight - 0.5) * 14;
-  document.querySelectorAll(".foliage").forEach((f, i) => {
-    const dir = i % 2 === 0 ? 1 : -1;
-    f.style.transform = `translate(${nx * dir}px, ${ny * dir}px)`;
-  });
-});
-
+  railItems.forEach((btn, i) => btn.classList.toggle("active", i === activeIdx));
+}
+addEventListener("scroll", updateScrollUI, { passive: true });
+addEventListener("resize", updateScrollUI);
+updateScrollUI();
 </script>
 </body>
 </html>
-<style>
-/* Entry button: tactile letter-opening cue */
-.rose-opening .btn-enter{background:linear-gradient(135deg,#741722,#4b0a12)!important;border-radius:50px!important;min-height:64px!important;width:min(82vw,300px)!important;letter-spacing:.12em!important;box-shadow:0 12px 32px rgba(52,5,9,.3),inset 0 1px rgba(255,240,225,.2)!important}
-.rose-opening .btn-enter:before{inset:4px!important;border-radius:44px!important;border-style:dashed!important}
-.rose-opening .btn-enter:after{content:"❧"!important;left:22px!important;right:auto!important;font-size:1.2rem!important}
-</style>
