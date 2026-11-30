@@ -777,6 +777,21 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
 }
 
 </style>
+
+<style>
+/* Premium seal CTA and resilient mobile layout */
+.btn-enter { position:relative; border-radius:22px; min-height:76px; width:min(90vw,360px); padding:1.05rem 1.4rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.28rem; overflow:hidden; letter-spacing:normal; text-transform:none; background:linear-gradient(145deg,#172720,#273b2c 42%,#111d17); color:#f6e3b4; border:1px solid rgba(246,227,180,.72); box-shadow:0 8px 34px rgba(0,0,0,.4),inset 0 0 0 3px rgba(216,180,104,.09),0 0 22px rgba(216,180,104,.16); }
+.btn-enter:before {content:'';position:absolute;inset:5px;border:1px solid rgba(216,180,104,.28);border-radius:16px;pointer-events:none; }
+.btn-enter:after {content:'✦';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#d8b468;font-size:1rem; }
+.btn-enter .seal-label {font-family:var(--font-display);font-size:.88rem;letter-spacing:.19em;text-transform:uppercase; }
+.btn-enter .seal-caption {font-family:var(--font-serif);font-style:italic;font-size:.78rem;letter-spacing:.08em;opacity:.8; }
+.btn-enter:hover {transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 28px rgba(216,180,104,.24); }
+.intro-bottom {gap:.65rem;padding-inline:1rem;}
+.intro-prompt {font-size:clamp(.9rem,3.6vw,1.12rem);letter-spacing:.03em;}
+.strip-track {touch-action:pan-y;}
+@media(max-width:600px){.btn-enter{min-height:70px;width:min(90vw,340px)}.btn-enter .seal-label{font-size:.76rem;letter-spacing:.14em}.btn-enter .seal-caption{font-size:.72rem}.strip-track{cursor:default}}
+</style>
+
 </head>
 <body class="lock">
 
@@ -821,8 +836,8 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
     <p class="intro-couple" id="intro-couple">THOMAS &amp; ASHY · 16 JANUARY 2027</p>
   </div>
   <div class="intro-bottom">
-    <p class="intro-prompt" id="intro-prompt">A moment made for you · Touch to begin</p>
-    <button type="button" class="btn-enter" id="btn-open-invite">Open Invitation</button>
+    <p class="intro-prompt" id="intro-prompt">A golden seal awaits your touch</p>
+    <button type="button" class="btn-enter" id="btn-open-invite"><span class="seal-label">Unseal our invitation</span><span class="seal-caption">THOMAS &amp; ASHY · 16.01.2027</span></button>
   </div>
 </div>
 
@@ -1448,7 +1463,7 @@ const World3D = (() => {
     camera.position.set(0, 2.3, 14.5); camera.lookAt(0, 2.2, 10);
     document.body.classList.add("lock"); document.body.classList.remove("entered");
     $("intro-ui").classList.remove("hidden");
-    $("intro-prompt").textContent = "A moment made for you · Touch to begin";
+    $("intro-prompt").textContent = "A golden seal awaits your touch";
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -1680,6 +1695,7 @@ function setStrip(y) {
   pullBtn.textContent = stripOpen ? "↑ Tuck Strip In" : "↓ Pull Strip Out";
 }
 stripTrack.addEventListener("pointerdown", e => {
+  if (e.pointerType === "touch") return; // Mobile uses the explicit pull/tuck control; page scroll remains natural.
   sDrag = true; sStartY = e.clientY; sBaseY = stripY;
   stripTrack.classList.add("dragging"); stripTrack.setPointerCapture(e.pointerId);
 });
@@ -1693,6 +1709,7 @@ stripTrack.addEventListener("pointerup", () => {
   Sound.paperSlide();
   setStrip(stripY > 95 ? 210 : 0);
 });
+stripTrack.addEventListener("pointercancel", () => { sDrag = false; stripTrack.classList.remove("dragging"); });
 pullBtn.onclick = () => { Sound.paperSlide(); setStrip(stripOpen ? 0 : 210); };
 
 /* ==========================================================================
