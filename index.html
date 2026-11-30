@@ -899,6 +899,22 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.4
     <div class="opening-date">16 <span>·</span> January <span>·</span> 2027</div>
     <div class="opening-bottomline">A day to celebrate, a story to begin</div>
     <button type="button" class="btn-enter" id="btn-open-invite"><span class="seal-label">Open the invitation</span><span class="seal-caption">Lift the letter · Enter their story</span></button>
+    <script>
+    // EARLY, dependency-free opening rescue: runs even if a later 3D script fails.
+    (function(){
+      var b=document.getElementById('btn-open-invite');
+      if(!b)return;
+      b.addEventListener('click',function(e){
+        if(window.__world3dReady && window.World3D && typeof window.World3D.triggerOpeningRitual==='function') return;
+        // Stop later handlers from failing/overriding this safe path.
+        e.stopImmediatePropagation();
+        var cover=document.getElementById('intro-ui');
+        document.body.classList.remove('lock');document.body.classList.add('entered');
+        if(cover){cover.style.transition='opacity .65s ease';cover.style.opacity='0';}
+        window.setTimeout(function(){if(cover){cover.classList.add('hidden');cover.style.display='none';}},700);
+      },true);
+    })();
+    </script>
   </div>
 </div>
 
@@ -1635,6 +1651,7 @@ const World3D = (() => {
 })();
 
 window.__world3dReady = true;
+window.World3D = World3D;
 $("btn-open-invite").onclick = () => { try { Sound.start(); World3D.triggerOpeningRitual(); } catch (err) { console.warn("Opening animation unavailable; using fallback", err); document.body.classList.remove("lock"); document.body.classList.add("entered"); $("intro-ui").classList.add("hidden"); } };
 
 /* ==========================================================================
