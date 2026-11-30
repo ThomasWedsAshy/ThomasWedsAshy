@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   1. DESIGN TOKENS — HARMONIZED WITH CRIMSON ROSE & GOLDEN PAVILION VIDEO
+   1. DESIGN TOKENS — CRIMSON VELVET & CHAMPAGNE GOLD PALETTE
    ========================================================================== */
 :root {
   --bg-deep: #220508;
@@ -32,32 +33,52 @@
   --font-hand: "Caveat", cursive;
 }
 
+/* ==========================================================================
+   2. CRITICAL MOBILE VIEWPORT & ZERO-BORDER FOUNDATION
+   ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg-deep); }
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  background: var(--bg-deep);
+}
 body {
   background: radial-gradient(circle at 50% 30%, #420c13, #1a0306 80%);
   color: var(--ivory);
   font: 300 1.04rem/1.68 var(--font-sans);
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 body.lock { overflow: hidden; height: 100dvh; touch-action: none; }
 button, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
 
 /* ==========================================================================
-   2. SCROLL-SCRUBBED BACKGROUND VIDEO & ATMOSPHERE
+   3. FULL-BLEED BACKGROUND STAGE (60FPS CANVAS + MP4 FALLBACK)
    ========================================================================== */
 #bg-stage {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100lvh + 4px);
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 42%, #52131b 0%, #260509 58%, #120204 100%);
 }
+
+#frame-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+#frame-canvas.active { opacity: 1; }
 
 #bg-video {
   position: absolute;
@@ -65,21 +86,20 @@ button, input, textarea { font: inherit; color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 46%;
+  object-position: center center;
   opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 1s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity 0.9s ease;
   filter: contrast(1.04) saturate(1.06) brightness(0.92);
 }
-#bg-video.active {
-  opacity: 1;
-  transform: scale(1);
-}
+#bg-video.active { opacity: 1; }
 
 /* Soft warm vignette so ivory/gold text stays crisp over bright pavilion lights */
 #bg-vignette {
   position: fixed;
-  inset: 0;
+  top: -2px;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: calc(100lvh + 4px);
   z-index: 2;
   pointer-events: none;
   background:
@@ -87,16 +107,17 @@ button, input, textarea { font: inherit; color: inherit; }
     linear-gradient(180deg, rgba(22, 4, 7, 0.34) 0%, transparent 18%, transparent 82%, rgba(20, 3, 6, 0.56) 100%);
 }
 
-/* Subtle drifting golden bokeh motes synced to scroll direction */
+/* Golden stardust & rose-petal shimmer synced to scroll velocity */
 #dust-canvas {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
   z-index: 3;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transition: opacity 1.1s ease;
 }
 body.entered #dust-canvas { opacity: 0.85; }
 
@@ -123,15 +144,15 @@ body.entered #dust-canvas { opacity: 0.85; }
   transition: opacity 1s ease;
   will-change: transform;
 }
-body.entered #botanical-layer { opacity: 0.32; }
+body.entered #botanical-layer { opacity: 0.3; }
 .foliage {
   position: absolute;
-  filter: blur(2.4px) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  filter: blur(2.2px) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
 }
-.foliage.tl { top: -46px; left: -54px; width: clamp(140px, 21vw, 290px); animation: swayA 9s ease-in-out infinite alternate; }
-.foliage.tr { top: -36px; right: -56px; width: clamp(135px, 20vw, 270px); animation: swayB 11s ease-in-out infinite alternate; }
-.foliage.bl { bottom: -48px; left: -48px; width: clamp(150px, 22vw, 300px); animation: swayB 10s ease-in-out infinite alternate; }
-.foliage.br { bottom: -44px; right: -48px; width: clamp(145px, 21vw, 285px); animation: swayA 8.5s ease-in-out infinite alternate; }
+.foliage.tl { top: -46px; left: -54px; width: clamp(130px, 21vw, 280px); animation: swayA 9s ease-in-out infinite alternate; }
+.foliage.tr { top: -36px; right: -56px; width: clamp(125px, 20vw, 265px); animation: swayB 11s ease-in-out infinite alternate; }
+.foliage.bl { bottom: -48px; left: -48px; width: clamp(140px, 22vw, 290px); animation: swayB 10s ease-in-out infinite alternate; }
+.foliage.br { bottom: -44px; right: -48px; width: clamp(135px, 21vw, 275px); animation: swayA 8.5s ease-in-out infinite alternate; }
 @keyframes swayA { from { rotate: -3deg; } to { rotate: 4deg; } }
 @keyframes swayB { from { rotate: 3deg; } to { rotate: -4deg; } }
 
@@ -142,7 +163,7 @@ body.entered #botanical-layer { opacity: 0.32; }
 .floating-wish {
   position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%);
   padding: 0.48rem 1.15rem; border-radius: 999px;
-  background: rgba(44, 8, 14, 0.78); border: 1px solid rgba(247, 228, 188, 0.5);
+  background: rgba(44, 8, 14, 0.8); border: 1px solid rgba(247, 228, 188, 0.52);
   color: var(--gold-3); font-family: var(--font-serif); font-style: italic; font-size: 1.05rem;
   white-space: nowrap; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   animation: wishRise 8.5s cubic-bezier(.22, .61, .36, 1) forwards;
@@ -155,7 +176,7 @@ body.entered #botanical-layer { opacity: 0.32; }
 }
 
 /* ==========================================================================
-   3. BESPOKE ROSE-LETTER OPENING COVER
+   4. BESPOKE ROSE-LETTER OPENING COVER
    ========================================================================== */
 #intro-ui {
   position: fixed;
@@ -190,11 +211,11 @@ body.entered #botanical-layer { opacity: 0.32; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(1.6rem, 4.8vh, 3.2rem) clamp(1.25rem, 6vw, 3rem);
+  padding: clamp(1.5rem, 4.6vh, 3.1rem) clamp(1.2rem, 6vw, 2.9rem);
   text-align: center;
   background: linear-gradient(145deg, rgba(249, 232, 211, 0.98), rgba(232, 208, 179, 0.97));
   border: 1px solid #9c7655;
-  border-radius: 3px;
+  border-radius: 4px;
   box-shadow: 0 28px 85px rgba(0, 0, 0, 0.65), 0 0 0 7px rgba(95, 19, 28, 0.45);
 }
 .rose-opening::before {
@@ -207,10 +228,10 @@ body.entered #botanical-layer { opacity: 0.32; }
 .rose-opening::after {
   content: '❧';
   position: absolute;
-  bottom: 0.85rem;
+  bottom: 0.8rem;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   color: #6f7a52;
   opacity: 0.72;
 }
@@ -226,18 +247,18 @@ body.entered #botanical-layer { opacity: 0.32; }
   font-style: italic;
   font-size: clamp(1.05rem, 3.6vw, 1.3rem);
   color: #7c2430;
-  margin-top: 0.45rem;
+  margin-top: 0.4rem;
 }
 .opening-rose {
-  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  font-size: clamp(2.1rem, 8vw, 3.5rem);
   color: #862632;
   line-height: 1;
-  margin: 0.75rem 0;
+  margin: 0.7rem 0;
   filter: drop-shadow(0 3px 5px rgba(90, 30, 20, 0.2));
 }
 .opening-monogram {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 6.5vw, 3.2rem);
+  font-size: clamp(1.9rem, 6.5vw, 3.1rem);
   color: #6b1b26;
   letter-spacing: 0.08em;
 }
@@ -247,22 +268,22 @@ body.entered #botanical-layer { opacity: 0.32; }
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  margin: 0.9rem auto;
+  margin: 0.85rem auto;
   color: #778051;
 }
 .opening-rule span { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #967453); }
 .opening-rule span:last-child { background: linear-gradient(90deg, #967453, transparent); }
-.opening-rule i { font-style: normal; font-size: 1.1rem; }
+.opening-rule i { font-style: normal; font-size: 1.05rem; }
 .opening-label {
   font-family: var(--font-display);
   font-size: 0.62rem;
   letter-spacing: 0.23em;
   text-transform: uppercase;
-  margin: 0.2rem 0 0.65rem;
+  margin: 0.2rem 0 0.6rem;
 }
 .opening-names {
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 8.5vw, 4.1rem);
+  font-size: clamp(2.2rem, 8.5vw, 4rem);
   font-weight: 400;
   line-height: 1.04;
   color: #5b101b;
@@ -272,33 +293,34 @@ body.entered #botanical-layer { opacity: 0.32; }
   font-family: var(--font-display);
   font-size: 0.74rem;
   letter-spacing: 0.2em;
-  margin-top: 1rem;
+  margin-top: 0.95rem;
 }
 .opening-date span { color: #8b2733; }
 .opening-bottomline {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.02rem;
-  margin-top: 0.8rem;
+  font-size: 1rem;
+  margin-top: 0.75rem;
 }
 .btn-enter {
   position: relative;
-  margin-top: clamp(1.2rem, 3.4vh, 2rem);
-  margin-bottom: 1.1rem;
+  margin-top: clamp(1.1rem, 3.2vh, 1.9rem);
+  margin-bottom: 1.05rem;
   width: min(100%, 315px);
   min-height: 66px;
-  padding: 0.9rem 1.4rem;
+  padding: 0.85rem 1.4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.22rem;
-  border-radius: 3px;
+  gap: 0.2rem;
+  border-radius: 4px;
   background: linear-gradient(140deg, #64131e, #8d2936, #5a1019);
   color: #f6e4d2;
   border: 1px solid #b49468;
   box-shadow: 0 14px 30px rgba(63, 12, 17, 0.3), inset 0 0 0 3px rgba(245, 225, 203, 0.08);
   cursor: pointer;
+  overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .btn-enter::before {
@@ -326,16 +348,33 @@ body.entered #botanical-layer { opacity: 0.32; }
   font-size: 0.78rem;
   letter-spacing: 0.19em;
   text-transform: uppercase;
+  position: relative;
+  z-index: 1;
 }
 .btn-enter .seal-caption {
   font-family: var(--font-serif);
   font-size: 0.85rem;
   font-style: italic;
   opacity: 0.88;
+  position: relative;
+  z-index: 1;
+}
+/* Subtle loading progress bar along the bottom edge of the opening button */
+#load-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--gold-2), var(--gold-3));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease, opacity 0.4s ease;
+  opacity: 0.9;
 }
 
 /* ==========================================================================
-   4. FIXED EDITORIAL CHAPTER RAIL
+   5. RESPONSIVE EDITORIAL CHAPTER RAIL
    ========================================================================== */
 #chapter-rail {
   position: fixed;
@@ -348,9 +387,9 @@ body.entered #botanical-layer { opacity: 0.32; }
   gap: 0.95rem;
   padding: 0.75rem 0.6rem;
   border-radius: 999px;
-  background: rgba(40, 7, 12, 0.62);
+  background: rgba(40, 7, 12, 0.68);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(232, 198, 138, 0.3);
+  border: 1px solid rgba(232, 198, 138, 0.32);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.8s ease;
@@ -365,7 +404,7 @@ body.entered #chapter-rail { opacity: 1; pointer-events: auto; }
   border: 0;
   cursor: pointer;
   padding: 0.25rem;
-  color: rgba(252, 245, 232, 0.6);
+  color: rgba(252, 245, 232, 0.62);
   transition: color 0.3s;
 }
 .rail-item:hover, .rail-item.active { color: var(--gold-3); }
@@ -394,7 +433,7 @@ body.entered #chapter-rail { opacity: 1; pointer-events: auto; }
 }
 
 /* ==========================================================================
-   5. SCROLL CONTENT CHAPTERS (PACED TO 10s VIDEO JOURNEY)
+   6. SCROLL CONTENT CHAPTERS
    ========================================================================== */
 main { position: relative; z-index: 10; }
 .chapter {
@@ -413,7 +452,7 @@ main { position: relative; z-index: 10; }
   max-width: 680px;
   padding: 1rem 1.4rem;
   border-radius: 18px;
-  background: radial-gradient(ellipse at center, rgba(36, 7, 12, 0.42), rgba(36, 7, 12, 0.08) 78%, transparent);
+  background: radial-gradient(ellipse at center, rgba(36, 7, 12, 0.46), rgba(36, 7, 12, 0.1) 78%, transparent);
 }
 .ch-kicker {
   display: inline-block;
@@ -431,23 +470,20 @@ main { position: relative; z-index: 10; }
   font-weight: 500;
   font-size: clamp(2.3rem, 7vw, 4.3rem);
   line-height: 1.08;
-  background: linear-gradient(120deg, var(--gold-2), var(--gold-3) 48%, var(--gold-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.72));
+  color: var(--gold-3);
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
 }
 .ch-sub {
   margin-top: 0.65rem;
   font-size: 0.98rem;
-  color: rgba(252, 245, 232, 0.9);
+  color: rgba(252, 245, 232, 0.92);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.88);
 }
 
 .rv {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.85s cubic-bezier(.2, .8, .2, 1), transform 0.85s cubic-bezier(.2, .8, .2, 1);
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(.2, .8, .2, 1), transform 0.8s cubic-bezier(.2, .8, .2, 1);
 }
 .rv.in { opacity: 1; transform: none; }
 
@@ -466,7 +502,7 @@ main { position: relative; z-index: 10; }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   padding: 0.78rem 1.5rem; border-radius: 999px;
   border: 1px solid rgba(232, 198, 138, 0.65);
-  background: rgba(40, 8, 13, 0.58);
+  background: rgba(40, 8, 13, 0.6);
   backdrop-filter: blur(8px);
   color: var(--gold-3); font-size: 0.9rem;
   text-decoration: none; cursor: pointer;
@@ -474,15 +510,15 @@ main { position: relative; z-index: 10; }
 }
 .btn-ghost:hover { background: rgba(216, 181, 116, 0.22); transform: translateY(-2px); }
 
-/* CHAPTER 01: THE BEGINNING (00:00 – 00:01.8 · ROSE GARDEN) */
+/* CHAPTER 01: THE BEGINNING */
 #ch-1 { text-align: center; min-height: 100dvh; }
 .hero-card {
   padding: clamp(2rem, 5vw, 3.4rem) clamp(1.5rem, 5vw, 4rem);
   border-radius: 24px;
-  background: radial-gradient(circle at 50% 30%, rgba(56, 12, 18, 0.52), rgba(26, 5, 8, 0.46));
-  backdrop-filter: blur(8px);
+  background: radial-gradient(circle at 50% 30%, rgba(56, 12, 18, 0.56), rgba(26, 5, 8, 0.5));
+  backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
 }
 .hero-dear {
   font-family: var(--font-serif); font-style: italic;
@@ -497,25 +533,30 @@ main { position: relative; z-index: 10; }
   display: flex; flex-direction: column; align-items: center; line-height: 0.96;
   font-family: var(--font-serif); font-weight: 500;
 }
+/* CRITICAL MOBILE FIX: Solid luminous champagne gold — never background-clip:text */
 .hero-word {
   font-size: clamp(3.5rem, 14vw, 7.4rem);
-  background: linear-gradient(120deg, #c69650, #fff4d8 46%, #dfb86e 74%, #a87634);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.6));
+  color: #f7e4bc;
+  text-shadow:
+    0 2px 6px rgba(34, 5, 8, 0.9),
+    0 8px 26px rgba(0, 0, 0, 0.78),
+    0 0 22px rgba(216, 181, 116, 0.42);
 }
 .hero-word i {
   display: inline-block; font-style: normal; opacity: 0;
-  transform: translateY(34px) rotate(5deg); filter: blur(6px);
+  transform: translateY(30px) rotate(4deg);
 }
 body.entered .hero-word i {
-  animation: letterIn 0.95s cubic-bezier(.2, .8, .2, 1) forwards;
-  animation-delay: calc(var(--i) * 0.065s + 0.15s);
+  animation: letterIn 0.9s cubic-bezier(.2, .8, .2, 1) forwards;
+  animation-delay: calc(var(--i) * 0.065s + 0.12s);
 }
-@keyframes letterIn { to { opacity: 1; transform: none; filter: none; } }
+@keyframes letterIn { to { opacity: 1; transform: none; } }
+
 .hero-amp {
   font-family: var(--font-serif); font-style: italic;
   font-size: clamp(1.9rem, 6vw, 3.3rem);
   color: var(--gold-2); margin: 0.12rem 0;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
 }
 .hero-rings-svg { width: 122px; margin: 0.85rem auto; display: block; }
 .hero-rings-svg circle {
@@ -545,7 +586,7 @@ body.entered .hero-rings-svg circle + circle { animation-delay: 1.15s; }
   100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
 }
 
-/* CHAPTER 02: THE COUNTDOWN (00:01.8 – 00:03.6 · BUTTERFLIES IN FLIGHT) */
+/* CHAPTER 02: MECHANICAL SPLIT-FLAP COUNTDOWN */
 .flap-board {
   display: flex; justify-content: center; flex-wrap: wrap;
   gap: clamp(0.7rem, 2.4vw, 1.45rem);
@@ -590,7 +631,7 @@ body.entered .hero-rings-svg circle + circle { animation-delay: 1.15s; }
   text-transform: uppercase; color: var(--gold-3);
 }
 
-/* CHAPTER 03: OUR STORY (00:03.8 – 00:05.8 · STONE PATH & LANTERNS) */
+/* CHAPTER 03: OUR STORY (PINNED NOTE + PHOTOBOOTH SLEEVE) */
 .story-stage {
   display: grid; gap: clamp(2rem, 4vw, 3.4rem);
   width: min(100%, 1000px); align-items: start;
@@ -709,12 +750,12 @@ body.entered .hero-rings-svg circle + circle { animation-delay: 1.15s; }
 }
 .strip-handle {
   margin-top: 0.9rem; padding: 0.6rem 1.3rem; border-radius: 999px;
-  border: 1px solid rgba(247, 228, 188, 0.55); background: rgba(48, 9, 15, 0.82);
+  border: 1px solid rgba(247, 228, 188, 0.55); background: rgba(48, 9, 15, 0.84);
   color: var(--gold-3); font-family: var(--font-display); font-size: 0.7rem;
   letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
 }
 
-/* CHAPTER 04: CELEBRATION (00:06.0 – 00:08.2 · ENTERING THE ROSE PAVILION) */
+/* CHAPTER 04: 8-SLOT POLAROID GALLERY & CELEBRATION PASSES */
 .gallery-grid {
   display: grid; grid-template-columns: repeat(2, 1fr);
   gap: clamp(0.85rem, 2.2vw, 1.45rem);
@@ -783,7 +824,7 @@ body.entered .hero-rings-svg circle + circle { animation-delay: 1.15s; }
 .pass-place { font-size: 0.96rem; color: rgba(252, 245, 232, 0.9); margin-bottom: 1.25rem; }
 .pass-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; }
 
-/* CHAPTER 05: THE PROMISE & FOOTER (00:08.4 – 00:10.0 · PAVILION LAST FRAME) */
+/* CHAPTER 05: THE PROMISE & FOOTER */
 .rsvp-card {
   position: relative; width: min(100%, 540px);
   background: var(--glass-deep);
@@ -857,8 +898,8 @@ footer {
   display: inline-block;
   padding: 1.8rem clamp(1.5rem, 5vw, 3.4rem);
   border-radius: 22px;
-  background: rgba(34, 7, 11, 0.5);
-  backdrop-filter: blur(8px);
+  background: rgba(34, 7, 11, 0.54);
+  backdrop-filter: blur(10px);
   border: 1px solid rgba(232, 198, 138, 0.3);
 }
 footer .f-names {
@@ -894,7 +935,7 @@ footer .f-tag { color: var(--gold-2); letter-spacing: 0.14em; margin-bottom: 1.2
   color: var(--gold-3); font-size: 1.2rem; cursor: pointer; display: grid; place-items: center;
 }
 
-/* AUDIO BUTTON */
+/* AUDIO EQUALIZER BUTTON */
 #audio-btn {
   position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 70;
   width: 48px; height: 48px; border-radius: 50%;
@@ -911,18 +952,16 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
 #audio-btn.on i:nth-child(3) { animation-delay: 0.44s; }
 @keyframes eq { to { height: 20px; } }
 
-/* FALLBACK LOCAL VIDEO PICKER (ONLY SHOWN IF video_1.mp4 CANNOT BE FOUND) */
+/* DISCREET LOCAL VIDEO FALLBACK PILL */
 #video-fallback-bar {
   position: fixed; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 75;
-  display: none; align-items: center; gap: 0.6rem;
+  display: none; align-items: center; gap: 0.55rem;
   padding: 0.55rem 0.95rem; border-radius: 999px;
   background: rgba(44, 8, 14, 0.92); border: 1px solid var(--gold-2);
   color: var(--gold-3); font-size: 0.8rem; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
 }
 #video-fallback-bar.show { display: inline-flex; }
-#video-fallback-bar label {
-  cursor: pointer; text-decoration: underline; font-weight: 500;
-}
+#video-fallback-bar label { cursor: pointer; text-decoration: underline; font-weight: 500; }
 #video-fallback-bar input { display: none; }
 
 /* TOAST */
@@ -983,13 +1022,13 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
 }
 
 @media (max-width: 420px), (max-height: 740px) {
-  .rose-opening { padding: 1.25rem 1.1rem; }
-  .opening-rose { margin: 0.5rem 0; font-size: 2.2rem; }
-  .opening-rule { margin: 0.6rem auto; }
+  .rose-opening { padding: 1.2rem 1.05rem; }
+  .opening-rose { margin: 0.45rem 0; font-size: 2.1rem; }
+  .opening-rule { margin: 0.55rem auto; }
   .opening-label { margin-bottom: 0.35rem; }
-  .opening-date { margin-top: 0.7rem; }
-  .opening-bottomline { margin-top: 0.6rem; font-size: 0.95rem; }
-  .btn-enter { margin-top: 0.95rem; min-height: 58px; }
+  .opening-date { margin-top: 0.65rem; }
+  .opening-bottomline { margin-top: 0.55rem; font-size: 0.94rem; }
+  .btn-enter { margin-top: 0.9rem; min-height: 58px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1003,8 +1042,9 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
 </head>
 <body class="lock">
 
-<!-- SCROLL-DRIVEN 10s BACKGROUND VIDEO (Forward on scroll down · Reverse on scroll up) -->
+<!-- FULL-BLEED 60FPS FRAME-SEQUENCE STAGE (WITH MP4 FALLBACK) -->
 <div id="bg-stage" aria-hidden="true">
+  <canvas id="frame-canvas"></canvas>
   <video id="bg-video" src="video_1.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
 </div>
 <div id="bg-vignette" aria-hidden="true"></div>
@@ -1037,7 +1077,7 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
 </div>
 <div id="wish-overlay" aria-hidden="true"></div>
 
-<!-- ROSE-LETTER OPENING COVER -->
+<!-- BESPOKE ROSE-LETTER OPENING COVER -->
 <div id="intro-ui" role="dialog" aria-label="Wedding Invitation Opening">
   <div class="rose-opening">
     <div class="opening-topline">A celebration of love</div>
@@ -1051,7 +1091,8 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
     <div class="opening-bottomline">A day to celebrate, a story to begin</div>
     <button type="button" class="btn-enter" id="btn-open-invite">
       <span class="seal-label">Open the invitation</span>
-      <span class="seal-caption">Lift the letter · Enter their story</span>
+      <span class="seal-caption" id="seal-caption">Lift the letter · Enter their story</span>
+      <span id="load-bar" aria-hidden="true"></span>
     </button>
   </div>
 </div>
@@ -1066,7 +1107,7 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
 </nav>
 
 <main>
-  <!-- CHAPTER 01 · ROSE GARDEN (00:00 – 00:01.8) -->
+  <!-- CHAPTER 01 · THE BEGINNING -->
   <section class="chapter" id="ch-1">
     <div class="hero-card">
       <p class="hero-dear" id="hero-dear">Dear Guest,</p>
@@ -1085,7 +1126,7 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
     </div>
   </section>
 
-  <!-- CHAPTER 02 · BUTTERFLIES TAKE FLIGHT (00:01.8 – 00:03.6) -->
+  <!-- CHAPTER 02 · THE COUNTDOWN -->
   <section class="chapter" id="ch-2">
     <div class="ch-head rv">
       <span class="ch-kicker">02 · The Countdown</span>
@@ -1095,7 +1136,7 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
     <div class="flap-board rv" id="flap-board"></div>
   </section>
 
-  <!-- CHAPTER 03 · LANTERN-LIT STONE WALKWAY (00:03.8 – 00:05.8) -->
+  <!-- CHAPTER 03 · OUR STORY -->
   <section class="chapter" id="ch-3">
     <div class="ch-head rv">
       <span class="ch-kicker">03 · Our Story</span>
@@ -1135,7 +1176,7 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
     </div>
   </section>
 
-  <!-- CHAPTER 04 · ENTERING THE ROSE PAVILION (00:06.0 – 00:08.2) -->
+  <!-- CHAPTER 04 · CELEBRATION -->
   <section class="chapter" id="ch-4">
     <div class="ch-head rv">
       <span class="ch-kicker">04 · Celebration</span>
@@ -1146,7 +1187,7 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
     <div class="passes-grid rv" id="passes-grid"></div>
   </section>
 
-  <!-- CHAPTER 05 · BENEATH THE GOLDEN CHANDELIER (00:08.4 – 00:10.0) -->
+  <!-- CHAPTER 05 · THE PROMISE -->
   <section class="chapter" id="ch-5">
     <div class="ch-head rv">
       <span class="ch-kicker">05 · The Promise</span>
@@ -1180,7 +1221,7 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
   </section>
 </main>
 
-<!-- FOOTER LOCKED TO THE VIDEO'S EXACT LAST FRAME -->
+<!-- FOOTER LOCKED TO FRAME 150 -->
 <footer>
   <div class="footer-card">
     <p style="color:var(--gold-2);font-family:var(--font-serif);font-style:italic;font-size:1.3rem">With love,</p>
@@ -1190,6 +1231,7 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
   </div>
 </footer>
 
+<!-- LIGHTBOX -->
 <div id="lightbox" role="dialog" aria-label="Photo Lightbox">
   <div class="lb-card">
     <div class="lb-media" id="lb-media"></div>
@@ -1202,11 +1244,12 @@ body.entered #audio-btn { opacity: 1; pointer-events: auto; }
   </div>
 </div>
 
+<!-- FLOATING AUDIO TOGGLE -->
 <button id="audio-btn" type="button" aria-label="Toggle music" title="Toggle ambient music"><i></i><i></i><i></i></button>
 
-<!-- Only appears if video_1.mp4 isn't in the same folder -->
+<!-- DISCREET FALLBACK VIDEO PICKER (ONLY IF BOTH frames/ AND video_1.mp4 FAIL) -->
 <div id="video-fallback-bar">
-  <span>video_1.mp4 not found ·</span>
+  <span>Background media not found ·</span>
   <label for="local-video-input">Choose video file</label>
   <input id="local-video-input" type="file" accept="video/*">
 </div>
@@ -1224,10 +1267,25 @@ const CONFIG = {
   wa: "919999999999",
   tag: "#ThomasWedsAshy",
   song: "",
+  frameCount: 150,
+  framePath: "frames/",
+  frameExt: ".webp",
   story: [
-    { title: "How we met", body: "A quiet evening, an unexpected conversation, and the unmistakable feeling that two paths were always meant to cross.", hand: "~ Where two journeys became one" },
-    { title: "The question", body: "Under a canopy of warm lights and quiet stars, a single question turned every tomorrow into a promise.", hand: "~ The easiest yes of our lives" },
-    { title: "Forever begins", body: "Surrounded by the people we love most, we step hand in hand into our greatest chapter together.", hand: "~ Saturday, 16 January 2027" }
+    {
+      title: "How we met",
+      body: "A quiet evening, an unexpected conversation, and the unmistakable feeling that two paths were always meant to cross.",
+      hand: "~ Where two journeys became one"
+    },
+    {
+      title: "The question",
+      body: "Under a canopy of warm lights and quiet stars, a single question turned every tomorrow into a promise.",
+      hand: "~ The easiest yes of our lives"
+    },
+    {
+      title: "Forever begins",
+      body: "Surrounded by the people we love most, we step hand in hand into our greatest chapter together.",
+      hand: "~ Saturday, 16 January 2027"
+    }
   ],
   events: [
     { title: "The Wedding", date: "2027-01-16T16:00", place: "Church or venue name, Town" },
@@ -1253,6 +1311,7 @@ window.scrollTo(0, 0);
 
 const $ = id => document.getElementById(id);
 const p2 = n => String(n).padStart(2, "0");
+const p3 = n => String(n).padStart(3, "0");
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmtDate = d => new Date(d).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const fmtTime = d => new Date(d).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
@@ -1271,8 +1330,7 @@ let guestName = (new URLSearchParams(location.search).get("guest") || decodeURIC
 
 function applyGuest(name) {
   guestName = (name || "Guest").trim().slice(0, 60);
-  const introGuestEl = $("intro-guest");
-  if (introGuestEl) introGuestEl.textContent = "Dear " + guestName;
+  if ($("intro-guest")) $("intro-guest").textContent = "Dear " + guestName;
   $("hero-dear").textContent = "Dear " + guestName + ",";
   if (guestName !== "Guest") $("rsvp-name").value = guestName;
 }
@@ -1291,7 +1349,7 @@ splitLetters($("hero-she"), CONFIG.she, CONFIG.he.length + 1);
 applyGuest(guestName);
 
 /* ==========================================================================
-   SYNTHESIZED ROMANTIC AUDIO ENGINE
+   WEB AUDIO API ROMANTIC HARP / PIANO SOUNDSCAPE
    ========================================================================== */
 const Sound = (() => {
   let ctx = null, playing = false, musicTimer = null, mp3 = null, master = null, step = 0;
@@ -1301,7 +1359,10 @@ const Sound = (() => {
     [261.63, 329.63, 392.00], [196.00, 246.94, 329.63],
     [220.00, 277.18, 329.63], [196.00, 246.94, 293.66]
   ];
-  const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 392.00, 440.00, 523.25, 659.25, 587.33];
+  const melody = [
+    523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 880.00, 783.99,
+    659.25, 587.33, 523.25, 392.00, 440.00, 523.25, 659.25, 587.33
+  ];
 
   function init() {
     if (!ctx) {
@@ -1371,20 +1432,180 @@ const Sound = (() => {
 $("audio-btn").onclick = () => Sound.toggle();
 
 /* ==========================================================================
-   SCROLL-SCRUBBED VIDEO ENGINE (FORWARD DOWN · REVERSE UP · LAST FRAME = END)
+   60FPS FRAME-SEQUENCE CANVAS SCRUBBER + AUTOMATIC MP4 FALLBACK
    ========================================================================== */
-const VideoScrub = (() => {
+const StageScrubber = (() => {
+  const stage = $("bg-stage");
+  const canvas = $("frame-canvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
   const video = $("bg-video");
   const botanical = $("botanical-layer");
-  let duration = 10;
-  let ready = false;
+  const loadBar = $("load-bar");
+  const sealCaption = $("seal-caption");
+
+  const totalFrames = CONFIG.frameCount;
+  const frames = new Array(totalFrames).fill(null);
+  let mode = "frames"; // "frames" | "video"
   let entered = false;
-  let isSeeking = false;
-  let seekGuard = null;
+  let lastDrawnIdx = -1;
   let targetProgress = 0;
   let smoothProgress = 0;
   let lastScrollY = 0;
   let scrollVelocity = 0;
+
+  // Video fallback state
+  let videoDuration = 10;
+  let videoReady = false;
+  let isSeeking = false;
+  let seekGuard = null;
+
+  function frameUrl(idx) {
+    return `${CONFIG.framePath}${p3(idx + 1)}${CONFIG.frameExt}`;
+  }
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const w = stage.clientWidth || window.innerWidth;
+    const h = stage.clientHeight || window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    lastDrawnIdx = -1;
+    if (mode === "frames") paintNearest(Math.round(smoothProgress * (totalFrames - 1)));
+  }
+
+  // Exact object-fit: cover drawing math
+  function drawCover(img) {
+    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+    const cw = canvas.width, ch = canvas.height;
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale, dh = ih * scale;
+    const dx = (cw - dw) * 0.5, dy = (ch - dh) * 0.5;
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  function findNearestLoaded(idx) {
+    if (frames[idx]) return idx;
+    for (let offset = 1; offset < totalFrames; offset++) {
+      if (idx - offset >= 0 && frames[idx - offset]) return idx - offset;
+      if (idx + offset < totalFrames && frames[idx + offset]) return idx + offset;
+    }
+    return -1;
+  }
+
+  function paintNearest(idx) {
+    const found = findNearestLoaded(idx);
+    if (found === -1 || found === lastDrawnIdx) return;
+    drawCover(frames[found]);
+    lastDrawnIdx = found;
+  }
+
+  // Progressive Smart Preloader:
+  // 1) Frame 1 immediately -> 2) Every 5th frame (keyframes) -> 3) Fill remaining in background
+  function startFramePreload() {
+    const first = new Image();
+    first.decoding = "async";
+    first.onload = () => {
+      frames[0] = first;
+      canvas.classList.add("active");
+      paintNearest(0);
+      loadKeyframes();
+    };
+    first.onerror = () => {
+      // frames/001.webp not uploaded yet — seamlessly switch to video_1.mp4
+      activateVideoFallback();
+    };
+    first.src = frameUrl(0);
+  }
+
+  function loadKeyframes() {
+    const keyIndices = [];
+    for (let i = 4; i < totalFrames; i += 5) keyIndices.push(i);
+    if (keyIndices[keyIndices.length - 1] !== totalFrames - 1) keyIndices.push(totalFrames - 1);
+
+    let loadedKeys = 0;
+    const totalKeys = keyIndices.length;
+
+    keyIndices.forEach(idx => {
+      const img = new Image();
+      img.decoding = "async";
+      const done = () => {
+        loadedKeys++;
+        const pct = Math.min(1, loadedKeys / totalKeys);
+        if (loadBar) loadBar.style.transform = `scaleX(${pct})`;
+        if (sealCaption && pct < 1) {
+          sealCaption.textContent = `Preparing garden · ${Math.round(pct * 100)}%`;
+        }
+        if (loadedKeys >= totalKeys) {
+          if (sealCaption) sealCaption.textContent = "Lift the letter · Enter their story";
+          if (loadBar) setTimeout(() => { loadBar.style.opacity = "0"; }, 350);
+          loadRemainingFrames();
+        }
+      };
+      img.onload = () => { frames[idx] = img; done(); };
+      img.onerror = done;
+      img.src = frameUrl(idx);
+    });
+  }
+
+  function loadRemainingFrames() {
+    const queue = [];
+    for (let i = 1; i < totalFrames; i++) {
+      if (!frames[i] && i % 5 !== 4 && i !== totalFrames - 1) queue.push(i);
+    }
+    let cursor = 0;
+    const concurrency = 6;
+    function pump() {
+      if (mode !== "frames" || cursor >= queue.length) return;
+      const idx = queue[cursor++];
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => { frames[idx] = img; pump(); };
+      img.onerror = () => pump();
+      img.src = frameUrl(idx);
+    }
+    for (let k = 0; k < concurrency; k++) pump();
+  }
+
+  // Automatic Video Fallback if frames/001.webp is missing
+  function activateVideoFallback() {
+    mode = "video";
+    canvas.classList.remove("active");
+    if (loadBar) loadBar.style.opacity = "0";
+    if (sealCaption) sealCaption.textContent = "Lift the letter · Enter their story";
+    video.classList.add("active");
+    video.load();
+  }
+
+  function markVideoReady() {
+    if (isFinite(video.duration) && video.duration > 0) videoDuration = video.duration;
+    videoReady = true;
+    if (!entered) {
+      video.pause();
+      try { video.currentTime = 0.001; } catch (_) {}
+    }
+  }
+  video.addEventListener("loadedmetadata", markVideoReady);
+  video.addEventListener("loadeddata", markVideoReady);
+  video.addEventListener("canplay", markVideoReady);
+  video.addEventListener("seeked", () => { isSeeking = false; clearTimeout(seekGuard); });
+  video.addEventListener("error", () => {
+    if (mode === "video") $("video-fallback-bar").classList.add("show");
+  });
+
+  $("local-video-input").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    mode = "video";
+    canvas.classList.remove("active");
+    video.src = URL.createObjectURL(file);
+    video.load();
+    video.classList.add("active");
+    $("video-fallback-bar").classList.remove("show");
+    const p = video.play();
+    if (p && p.then) p.then(() => video.pause()).catch(() => {});
+    showToast("Background video loaded");
+  });
 
   function maxScroll() {
     return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -1397,40 +1618,6 @@ const VideoScrub = (() => {
     targetProgress = Math.min(1, Math.max(0, y / maxScroll()));
   }
 
-  function markReady() {
-    if (isFinite(video.duration) && video.duration > 0) duration = video.duration;
-    ready = true;
-    if (!entered) {
-      video.pause();
-      try { video.currentTime = 0.001; } catch (_) {}
-    }
-  }
-
-  video.addEventListener("loadedmetadata", markReady);
-  video.addEventListener("loadeddata", markReady);
-  video.addEventListener("canplay", markReady);
-  video.addEventListener("seeked", () => {
-    isSeeking = false;
-    clearTimeout(seekGuard);
-  });
-  video.addEventListener("error", () => {
-    $("video-fallback-bar").classList.add("show");
-  });
-
-  $("local-video-input").addEventListener("change", e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    video.src = URL.createObjectURL(file);
-    video.load();
-    $("video-fallback-bar").classList.remove("show");
-    if (entered) {
-      video.classList.add("active");
-      const p = video.play();
-      if (p && p.then) p.then(() => video.pause()).catch(() => {});
-    }
-    showToast("Background video loaded");
-  });
-
   function enterExperience() {
     if (entered) return;
     entered = true;
@@ -1440,21 +1627,16 @@ const VideoScrub = (() => {
     Sound.start();
     Sound.diamondChime();
 
-    // Unlock mobile video playback inside the direct user click gesture, then pause at frame 0
-    video.muted = true;
-    video.playsInline = true;
-    video.classList.add("active");
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise.then(() => {
-        video.pause();
-        try { video.currentTime = 0.001; } catch (_) {}
-      }).catch(() => {
-        try { video.currentTime = 0.001; } catch (_) {}
-      });
+    if (mode === "video") {
+      video.muted = true;
+      video.playsInline = true;
+      const p = video.play();
+      if (p && p.then) {
+        p.then(() => { video.pause(); try { video.currentTime = 0.001; } catch (_) {} }).catch(() => {});
+      }
     } else {
-      video.pause();
-      try { video.currentTime = 0.001; } catch (_) {}
+      canvas.classList.add("active");
+      paintNearest(0);
     }
 
     window.scrollTo(0, 0);
@@ -1472,10 +1654,13 @@ const VideoScrub = (() => {
   }
 
   addEventListener("scroll", syncTarget, { passive: true });
-  addEventListener("resize", syncTarget);
+  addEventListener("resize", () => { resizeCanvas(); syncTarget(); });
   if ("ResizeObserver" in window) {
     new ResizeObserver(syncTarget).observe(document.body);
   }
+
+  resizeCanvas();
+  startFramePreload();
 
   function loop() {
     requestAnimationFrame(loop);
@@ -1484,78 +1669,62 @@ const VideoScrub = (() => {
     scrollVelocity *= 0.92;
     const ease = RM ? 1 : 0.14;
     smoothProgress += (targetProgress - smoothProgress) * ease;
-    if (Math.abs(targetProgress - smoothProgress) < 0.00035) {
-      smoothProgress = targetProgress;
-    }
+    if (Math.abs(targetProgress - smoothProgress) < 0.0003) smoothProgress = targetProgress;
 
     if (botanical && !RM) {
-      const shift = smoothProgress * 32;
-      botanical.style.transform = `scale(${1 + smoothProgress * 0.05}) translate3d(0, ${-shift}px, 0)`;
+      botanical.style.transform = `scale(${1 + smoothProgress * 0.05}) translate3d(0, ${-smoothProgress * 30}px, 0)`;
     }
 
-    if (!ready || video.readyState < 2) return;
-
-    // 0% = first frame (0.001s), 100% = exact last visible frame (duration - 0.04s)
-    const safeEnd = Math.max(0.05, duration - 0.04);
-    const desiredTime = smoothProgress >= 0.999 ? safeEnd : Math.max(0.001, smoothProgress * safeEnd);
-
-    if (!isSeeking && !video.seeking && Math.abs(video.currentTime - desiredTime) > 0.016) {
-      isSeeking = true;
-      clearTimeout(seekGuard);
-      seekGuard = setTimeout(() => { isSeeking = false; }, 160);
-      try {
-        video.currentTime = desiredTime;
-      } catch (_) {
-        isSeeking = false;
+    if (mode === "frames") {
+      const idx = Math.min(totalFrames - 1, Math.max(0, Math.round(smoothProgress * (totalFrames - 1))));
+      paintNearest(idx);
+    } else if (videoReady && video.readyState >= 2) {
+      const safeEnd = Math.max(0.05, videoDuration - 0.04);
+      const desiredTime = smoothProgress >= 0.999 ? safeEnd : Math.max(0.001, smoothProgress * safeEnd);
+      if (!isSeeking && !video.seeking && Math.abs(video.currentTime - desiredTime) > 0.016) {
+        isSeeking = true;
+        clearTimeout(seekGuard);
+        seekGuard = setTimeout(() => { isSeeking = false; }, 160);
+        try { video.currentTime = desiredTime; } catch (_) { isSeeking = false; }
       }
     }
   }
   loop();
 
-  return {
-    enterExperience,
-    getVelocity: () => scrollVelocity
-  };
+  return { enterExperience, getVelocity: () => scrollVelocity };
 })();
 
-$("btn-open-invite").addEventListener("click", () => VideoScrub.enterExperience());
+$("btn-open-invite").addEventListener("click", () => StageScrubber.enterExperience());
 
 /* ==========================================================================
-   LIGHTWEIGHT GOLDEN STARDUST & PETAL SHIMMER (REACTS TO FORWARD/REVERSE SCROLL)
+   GOLDEN STARDUST & ROSE-PETAL SHIMMER CANVAS
    ========================================================================== */
 (() => {
   if (RM) return;
   const cv = $("dust-canvas"), ctx = cv.getContext("2d");
   let W = 0, H = 0;
-  const colors = ["rgba(247,228,188,0.65)", "rgba(232,184,116,0.52)", "rgba(218,88,108,0.42)"];
+  const colors = ["rgba(247,228,188,0.68)", "rgba(232,184,116,0.54)", "rgba(218,88,108,0.44)"];
   const count = innerWidth < 700 ? 22 : 38;
   const motes = [];
 
-  function resize() {
-    W = cv.width = innerWidth;
-    H = cv.height = innerHeight;
-  }
+  function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
   resize();
   addEventListener("resize", resize);
 
   for (let i = 0; i < count; i++) {
     motes.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: 1.2 + Math.random() * 2.8,
-      vy: 0.25 + Math.random() * 0.55,
-      ph: Math.random() * Math.PI * 2,
-      c: colors[i % colors.length]
+      x: Math.random() * W, y: Math.random() * H,
+      r: 1.2 + Math.random() * 2.8, vy: 0.25 + Math.random() * 0.55,
+      ph: Math.random() * Math.PI * 2, c: colors[i % colors.length]
     });
   }
 
   function draw() {
     requestAnimationFrame(draw);
     ctx.clearRect(0, 0, W, H);
-    const v = VideoScrub.getVelocity();
+    const v = StageScrubber.getVelocity();
     for (const m of motes) {
       m.ph += 0.018;
-      // Drifts gently upward; speeds up or reverses subtly with scroll direction
       m.y -= m.vy + v * 0.35;
       m.x += Math.sin(m.ph) * 0.35;
       if (m.y < -12) { m.y = H + 12; m.x = Math.random() * W; }
@@ -1570,7 +1739,7 @@ $("btn-open-invite").addEventListener("click", () => VideoScrub.enterExperience(
 })();
 
 /* ==========================================================================
-   MECHANICAL SPLIT-FLAP COUNTDOWN
+   CHAPTER 02 · MECHANICAL SPLIT-FLAP COUNTDOWN
    ========================================================================== */
 $("flap-board").innerHTML = ["Days", "Hours", "Minutes", "Seconds"].map((lbl, i) => `
   <div class="flap-unit">
@@ -1593,7 +1762,7 @@ tickCountdown();
 setInterval(tickCountdown, 1000);
 
 /* ==========================================================================
-   OUR STORY — PINNED NOTE & PULL-OUT PHOTOBOOTH SLEEVE
+   CHAPTER 03 · PINNED STORY NOTE & DRAGGABLE PHOTOBOOTH SLEEVE
    ========================================================================== */
 let storyIdx = 0;
 function renderStoryNote(animate = false) {
@@ -1683,7 +1852,7 @@ stripTrack.addEventListener("pointercancel", () => { sDrag = false; stripTrack.c
 pullBtn.onclick = () => { Sound.paperSlide(); setStrip(stripOpen ? 0 : 205); };
 
 /* ==========================================================================
-   GALLERY, LIGHTBOX & CELEBRATION PASSES
+   CHAPTER 04 · 8-SLOT POLAROID GALLERY, LIGHTBOX & CELEBRATION PASSES
    ========================================================================== */
 function renderGallery() {
   $("gallery-grid").innerHTML = CONFIG.photos.map((p, i) => `
@@ -1778,7 +1947,7 @@ $("passes-grid").addEventListener("click", e => {
 });
 
 /* ==========================================================================
-   RSVP, BLESSINGS & SHARE
+   CHAPTER 05 · RSVP, BLESSINGS & SHARE
    ========================================================================== */
 function releaseBlessing(text) {
   Sound.lanternShimmer();
@@ -1818,15 +1987,17 @@ $("btn-share").onclick = async () => {
   const payload = { title: `${CONFIG.he} & ${CONFIG.she} · Wedding Invitation`, text: `Join us on ${fmtDate(CONFIG.date)}`, url: location.href };
   try {
     if (navigator.share) { await navigator.share(payload); return; }
-    await navigator.clipboard.writeText(location.href);
-    showToast("Invitation link copied to clipboard");
-  } catch (_) {
-    showToast("Copy this link to share the invitation");
-  }
+  } catch (_) {}
+  const ta = document.createElement("textarea");
+  ta.value = location.href; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showToast("Invitation link copied to clipboard"); }
+  catch (_) { showToast("Copy this link to share the invitation"); }
+  ta.remove();
 };
 
 /* ==========================================================================
-   CHAPTER RAIL, REVEAL & SCROLL PROGRESS
+   CHAPTER RAIL, SCROLL REVEAL & PROGRESS BAR
    ========================================================================== */
 const railItems = [...document.querySelectorAll(".rail-item")];
 const chapterSections = [...document.querySelectorAll(".chapter")];
@@ -1859,3 +2030,4 @@ updateScrollUI();
 </script>
 </body>
 </html>
+```
