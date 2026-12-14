@@ -38,7 +38,6 @@ window.INVITE = {
     whatsapp: "",
   },
 
-  // The soundtrack of the dance video plays by default.
-  // To use your own song, add the file as assets/music.mp3 and change this line.
-  music: "assets/dance.mp4",
+  // Background song (starts when the guest opens the invitation).
+  music: "assets/perfect.aac",
 };

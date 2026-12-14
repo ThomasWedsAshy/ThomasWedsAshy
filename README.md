@@ -10,7 +10,7 @@ Live address once published: https://thomaswedsashy.github.io/ThomasWedsAshy/
 | WhatsApp link preview (title, text, picture) | `<meta>` tags in `index.html`, `assets/share.jpg` |
 | Letter wording, "25 01 2027" lines | `index.html` |
 
-To use your own song, add `assets/music.mp3` and set `music: "assets/music.mp3"` in `config.js`.
+The song is `assets/perfect.aac`; to change it, add another file and update `music` in `config.js`.
 
 ## Preview on your computer
     python -m http.server 8000

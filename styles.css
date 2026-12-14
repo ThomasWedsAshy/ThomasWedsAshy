@@ -323,3 +323,6 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 .calm .tassel, .calm .scroll-cue i, .calm .the-day svg { animation: none !important; }
 .calm { scroll-behavior: auto !important; }
+
+/* hearts that follow the finger; never blocks taps or scrolling */
+.hearts { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }

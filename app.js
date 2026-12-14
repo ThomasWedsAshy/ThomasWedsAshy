@@ -112,6 +112,7 @@
   const audio = $("music"), musicBtn = $("music-btn"), video = $("dance");
   let wantsMusic = true;
   audio.src = C.music;
+  audio.volume = 0.75; // iPhones ignore this and use the phone volume
   const playMusic = () => { if (wantsMusic && audio.paused) audio.play().catch(() => {}); };
   audio.addEventListener("play", () => { musicBtn.setAttribute("aria-pressed", "true"); musicBtn.setAttribute("aria-label", "Pause music"); });
   audio.addEventListener("pause", () => { musicBtn.setAttribute("aria-pressed", "false"); musicBtn.setAttribute("aria-label", "Play music"); });
