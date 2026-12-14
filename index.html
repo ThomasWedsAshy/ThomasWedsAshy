@@ -17,13 +17,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238f1426'/%3E%3Ccircle cx='25' cy='34' r='12' fill='none' stroke='%23f1d9a6' stroke-width='3'/%3E%3Ccircle cx='39' cy='34' r='12' fill='none' stroke='%23f1d9a6' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Parisienne&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" as="image" href="assets/poster.webp">
 <link rel="stylesheet" href="styles.css">
 <script>
   document.documentElement.classList.add('js','locked');
-  // guests who switched animations off get a calm version; add ?motion=full to preview everything
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]motion=full/.test(location.search)) document.documentElement.classList.add('calm');
+  // guests who switched animations off keep the opening and video, without parallax or looping decoration
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('calm');
+  // if the page scripts never arrive, show the invitation instead of a stuck screen
+  setTimeout(function () { if (!window.Opening) document.documentElement.classList.remove('js', 'locked'); }, 8000);
 </script>
 <noscript><style>.gate,.music,.reply-pill{display:none!important}</style></noscript>
 </head>
@@ -251,10 +253,10 @@
 
 <audio id="music" loop preload="none"></audio>
 
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="opening.js"></script>
-<script src="app.js"></script>
+<script defer src="config.js"></script>
+<script defer src="opening.js"></script>
+<script defer src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 </body>
 </html>

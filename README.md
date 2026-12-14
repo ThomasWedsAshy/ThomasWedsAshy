@@ -14,8 +14,7 @@ To use your own song, add `assets/music.mp3` and set `music: "assets/music.mp3"`
 
 ## Preview on your computer
     python -m http.server 8000
-Open http://localhost:8000. If Windows has animations switched off you will see the calm
-version; add `?motion=full` to the address to see everything.
+Open http://localhost:8000.
 
 ## Publish
     git add -A

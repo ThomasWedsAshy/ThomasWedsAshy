@@ -129,24 +129,32 @@
   addEventListener("touchend", () => { if (!root.classList.contains("locked")) playMusic(); }, { once: true, passive: true });
 
   const stage = $("stage");
-  const playVideo = () => { if (!reduced) video.play().catch(() => {}); };
+  const playVideo = () => { video.play().catch(() => {}); };
+  let rolling = false; // true once the curtains have started to part
 
   Opening.init({
     onOpen() {
       musicBtn.hidden = false;
       playMusic();
       // unlock the video inside the tap, then hold on the first frame until the curtains move
-      video.play().then(() => { video.pause(); video.currentTime = 0; }).catch(() => {});
+      // (on a slow phone this can resolve after the curtains part, so never pause a rolling video)
+      video.play().then(() => { if (!rolling) { video.pause(); video.currentTime = 0; } }).catch(() => {});
     },
     onGesture() { if (root.classList.contains("locked")) playMusic(); },
-    onReveal() { playVideo(); stage.classList.add("revealed"); },
+    onReveal() { rolling = true; playVideo(); stage.classList.add("revealed"); },
     onDone() {
+      rolling = true;
       stage.classList.add("revealed");
       if (video.paused && !video.ended) playVideo();
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     },
   });
   Opening.start();
+
+  // phones in battery saver can refuse to autoplay, so any later tap starts the dance
+  addEventListener("touchend", () => {
+    if (rolling && video.paused && !video.ended && stage.getBoundingClientRect().bottom > 0) playVideo();
+  }, { passive: true });
 
   // the dance restarts when a guest scrolls back up to it
   new IntersectionObserver(([e]) => {
@@ -159,6 +167,7 @@
     stage.classList.remove("revealed");
     video.pause();
     video.currentTime = 0;
+    rolling = false;
     Opening.start();
   });
 
@@ -169,7 +178,9 @@
   all(".rings").forEach((n) => seen.observe(n));
 
   /* ── scroll choreography ── */
-  if (window.gsap && window.ScrollTrigger && !reduced) {
+  // waits for the animation library, so a slow network never holds up the opening
+  function choreograph() {
+  if (window.gsap && window.ScrollTrigger) {
     root.classList.add("motion");
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
@@ -177,8 +188,8 @@
     all(".day-sec .title, .day-sec .sub, .timeline li, .moments .title, .moments .arch, #where-h, .venue-arch, #reply-h")
       .forEach((n) => { n.classList.add("rise"); seen.observe(n); });
 
-    gsap.to("#stage-copy", { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: { trigger: stage, start: "top top", end: "70% top", scrub: true } });
-    gsap.to(video, { yPercent: 14, ease: "none", scrollTrigger: { trigger: stage, start: "top top", end: "bottom top", scrub: true } });
+    if (!reduced) gsap.to("#stage-copy", { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: { trigger: stage, start: "top top", end: "70% top", scrub: true } });
+    if (!reduced) gsap.to(video, { yPercent: 14, ease: "none", scrollTrigger: { trigger: stage, start: "top top", end: "bottom top", scrub: true } });
 
     // letter rises out of the pocket, then the pocket drops away
     gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".letter-sec", start: "top 60%", end: "bottom bottom", scrub: 0.6 } })
@@ -196,7 +207,7 @@
     });
     tl.to({}, { duration: 1.2 });
 
-    all(".arch img").forEach((img) => {
+    if (!reduced) all(".arch img").forEach((img) => {
       gsap.fromTo(img, { yPercent: -4.5 }, { yPercent: 4.5, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
     });
 
@@ -206,6 +217,9 @@
     // without scrubbing, show only the wedding month
     all(".month").slice(0, -1).forEach((p) => (p.hidden = true));
   }
+  }
+  if (document.readyState === "complete") choreograph();
+  else addEventListener("DOMContentLoaded", choreograph);
 
   /* ── floating reply button ── */
   const pill = $("reply-pill");

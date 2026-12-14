@@ -7,7 +7,6 @@
   const curtainCv = $("curtain");
   const glitterCv = $("glitter");
   const fxCv = $("fx");
-  const reduced = document.documentElement.classList.contains("calm");
 
   let W = 0, H = 0, dpr = 1;
   let gl = null, uOpen, uRes, uTime;
@@ -227,7 +226,6 @@
     opening = true;
     if (micStop) micStop();
     hooks.onOpen();
-    if (reduced) { gate.classList.add("opening"); setTimeout(finish, 350); return; }
     for (let i = 0; i < 260; i++) burst(Math.random() * W, Math.random() * H, 1, 6);
     gate.classList.add("opening");
     const start = performance.now() + 550, dur = 3000;
@@ -255,7 +253,7 @@
     opening = false; done = false; openness = 0; last = null; W = H = 0;
     curtainCv.classList.remove("fallback");
     gate.classList.remove("gone", "opening");
-    document.documentElement.classList.add("locked");
+    document.documentElement.classList.add("js", "locked");
     scrollTo(0, 0);
     resize();
     if (!gl) curtainCv.classList.add("fallback");
