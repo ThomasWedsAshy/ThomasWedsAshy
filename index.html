@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashy &amp; Thomas | 25 January 2027</title>
+<meta name="description" content="Together with our families, we invite you to celebrate our wedding on Monday, 25 January 2027 at Kothamangalam.">
+<meta name="theme-color" content="#1a0207">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ashy &amp; Thomas are getting married">
+<meta property="og:description" content="Monday, 25 January 2027 · Kothamangalam. Open your invitation.">
+<meta property="og:url" content="https://thomaswedsashy.github.io/ThomasWedsAshy/">
+<meta property="og:image" content="https://thomaswedsashy.github.io/ThomasWedsAshy/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238f1426'/%3E%3Ccircle cx='25' cy='34' r='12' fill='none' stroke='%23f1d9a6' stroke-width='3'/%3E%3Ccircle cx='39' cy='34' r='12' fill='none' stroke='%23f1d9a6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/poster.webp">
+<link rel="stylesheet" href="styles.css">
+<script>
+  document.documentElement.classList.add('js','locked');
+  // guests who switched animations off get a calm version; add ?motion=full to preview everything
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]motion=full/.test(location.search)) document.documentElement.classList.add('calm');
+</script>
+<noscript><style>.gate,.music,.reply-pill{display:none!important}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f6a2e"/><stop offset=".45" stop-color="#f6e2ac"/><stop offset="1" stop-color="#a87d38"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ───────── Opening: glitter over closed curtains ───────── -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <canvas class="gate-layer" id="curtain" aria-hidden="true"></canvas>
+  <canvas class="gate-layer" id="glitter" aria-hidden="true"></canvas>
+  <canvas class="gate-layer" id="fx" aria-hidden="true"></canvas>
+  <div class="gate-copy" id="gate-copy">
+    <p class="gate-top" id="gate-title">An invitation is hiding<br>under the glitter</p>
+    <div class="gate-bottom">
+      <p class="gate-script">Brush away the glitter</p>
+      <p class="gate-hint">Swipe across the screen with your finger</p>
+      <button class="btn btn-gold" id="open-btn" type="button">Open invitation</button>
+      <button class="btn-text" id="blow-btn" type="button">Or blow on the glitter</button>
+    </div>
+  </div>
+</div>
+
+<button class="music" id="music-btn" type="button" aria-pressed="false" aria-label="Play music" hidden>
+  <span></span><span></span><span></span><span></span>
+</button>
+
+<div class="page">
+
+  <!-- ───────── The stage ───────── -->
+  <header class="stage" id="stage">
+    <video class="stage-video" id="dance" muted playsinline webkit-playsinline preload="auto" poster="assets/poster.webp" disablepictureinpicture aria-label="Illustration of Ashy and Thomas dancing on a stage">
+      <source src="assets/dance.mp4" type="video/mp4">
+    </video>
+    <div class="stage-shade" aria-hidden="true"></div>
+    <div class="stage-copy" id="stage-copy">
+      <p class="r r-1 families">Together with their families</p>
+      <h1 class="names">
+        <span class="r write w-1" data-bind="bride.name">Ashy Anna</span>
+        <span class="r r-2 amp">&amp;</span>
+        <span class="r write w-2" data-bind="groom.name">Thomas Eldho</span>
+      </h1>
+      <p class="r r-3 invite">invite you to celebrate their wedding</p>
+      <p class="r r-4 bigdate"><span>25</span><span>01</span><span>2027</span></p>
+      <p class="r r-5 place" data-bind="venue.address">Kothamangalam, Ernakulam, Kerala</p>
+    </div>
+    <a class="scroll-cue r r-6" href="#letter">Scroll down<i aria-hidden="true"></i></a>
+  </header>
+
+  <main>
+    <!-- ───────── Letter in a lace envelope ───────── -->
+    <section class="letter-sec satin" id="letter" aria-labelledby="letter-h">
+      <div class="sticky">
+        <div class="envelope">
+          <article class="letter">
+            <svg class="letter-orn" viewBox="0 0 120 24" aria-hidden="true"><path d="M4 12h38M78 12h38M60 3c5 5 5 13 0 18-5-5-5-13 0-18zM48 12c4-4 8-4 12 0 4-4 8-4 12 0-4 4-8 4-12 0-4 4-8 4-12 0z"/></svg>
+            <h2 id="letter-h" class="script">Dear family<br>and friends</h2>
+            <p>With full hearts and the blessings of our families, we invite you to share in the joy of our wedding. Your presence and your prayers mean the world to us as we begin this new chapter together.</p>
+            <p class="sign-pre">With all our love,</p>
+            <p class="script sign"><span data-bind="bride.short">Ashy</span> &amp; <span data-bind="groom.short">Thomas</span></p>
+          </article>
+          <div class="pocket" aria-hidden="true">
+            <svg viewBox="0 0 360 260" preserveAspectRatio="none">
+              <defs>
+                <pattern id="lace" width="36" height="36" patternUnits="userSpaceOnUse">
+                  <g fill="none" stroke="#e7c583" stroke-width=".9" opacity=".62">
+                    <circle cx="18" cy="18" r="4"/>
+                    <path d="M18 14c-4-9 4-9 0 0M22 18c9-4 9 4 0 0M18 22c4 9-4 9 0 0M14 18c-9 4-9-4 0 0"/>
+                    <path d="M0 0c6 8 6 8 12 6M36 0c-6 8-6 8-12 6M0 36c6-8 6-8 12-6M36 36c-6-8-6-8-12-6"/>
+                    <circle cx="0" cy="18" r="2"/><circle cx="36" cy="18" r="2"/><circle cx="18" cy="0" r="2"/><circle cx="18" cy="36" r="2"/>
+                  </g>
+                </pattern>
+                <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8f1426"/><stop offset="1" stop-color="#3d0610"/>
+                </linearGradient>
+              </defs>
+              <path d="M6 8 180 112 354 8V254H6Z" fill="url(#pk)"/>
+              <path d="M6 8 180 112 354 8V254H6Z" fill="url(#lace)"/>
+              <path d="M6 254 180 138 354 254" fill="none" stroke="#e7c583" stroke-opacity=".45" stroke-width="1.5"/>
+              <path d="M6 8 180 112 354 8" fill="none" stroke="url(#goldGrad)" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 11.5"/>
+              <path d="M6 20 180 124 354 20" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+              <path d="M6 30 180 134 354 30" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 9"/>
+              <path d="M6 8V254H354V8" fill="none" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 10"/>
+            </svg>
+            <span class="seal">A<em>&amp;</em>T</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Calendar pages turning to the day ───────── -->
+    <section class="date-sec" id="date" aria-labelledby="date-h">
+      <div class="date-scroll">
+        <div class="sticky">
+          <h2 id="date-h" class="script title">Save the date</h2>
+          <p class="sub">Scroll to turn the pages to our day</p>
+          <div class="cal-wrap">
+            <svg class="tassel" viewBox="0 0 40 190" aria-hidden="true">
+              <path d="M20 0C6 30 34 55 20 92" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5"/>
+              <circle cx="20" cy="100" r="9" fill="url(#goldGrad)"/>
+              <path d="M13 108h14l8 62c-9 5-21 5-30 0z" fill="url(#goldGrad)"/>
+              <path d="M14 116l-4 54M20 116v57M26 116l4 54" stroke="#6b4a18" stroke-width="1" fill="none"/>
+            </svg>
+            <div class="cal" id="cal" role="img" aria-label="Calendar: Monday 25 January 2027"></div>
+          </div>
+        </div>
+      </div>
+      <div class="date-info">
+        <p class="date-long" id="date-long">Monday, 25 January 2027</p>
+        <p class="date-time">at half past ten in the morning, Kerala time</p>
+        <div class="count" id="count">
+          <p><b data-u="d">00</b><span>days</span></p>
+          <p><b data-u="h">00</b><span>hours</span></p>
+          <p><b data-u="m">00</b><span>minutes</span></p>
+          <p><b data-u="s">00</b><span>seconds</span></p>
+        </div>
+        <p class="count-done script" id="count-done" hidden></p>
+        <div class="row">
+          <a class="btn btn-gold" id="gcal" target="_blank" rel="noopener" href="#">Add to Google Calendar</a>
+          <a class="btn btn-line" href="wedding.ics">Add to Apple or Outlook</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── The day ───────── -->
+    <section class="day-sec paper lace-edges" aria-labelledby="day-h">
+      <svg class="rings" viewBox="0 0 120 80" aria-hidden="true">
+        <circle cx="46" cy="46" r="27"/><circle cx="76" cy="46" r="27"/><path d="M69 14l7-10 7 10-7 7z"/>
+      </svg>
+      <h2 id="day-h" class="script title">The wedding morning</h2>
+      <p class="sub">Monday, the twenty-fifth of January</p>
+      <ol class="timeline" id="timeline">
+        <li><p class="t"><b>10:30</b><span>am</span></p><div><h3 class="script">Holy Matrimony</h3><p>The wedding ceremony, Kothamangalam</p></div></li>
+      </ol>
+    </section>
+
+    <!-- ───────── Photographs ───────── -->
+    <section class="moments satin" aria-labelledby="moments-h">
+      <h2 id="moments-h" class="script title">Our moments</h2>
+      <figure class="arch a-left">
+        <div class="frame"><img src="assets/portrait-road.webp" width="900" height="1200" loading="lazy" alt="Ashy in a ruby gown standing beside Thomas on a leafy lane"></div>
+        <figcaption class="script">Side by side</figcaption>
+      </figure>
+      <figure class="arch a-right">
+        <div class="frame"><img src="assets/portrait-close.webp" width="900" height="1200" loading="lazy" alt="Ashy and Thomas smiling together under a tree"></div>
+        <figcaption class="script">Two hearts, one story</figcaption>
+      </figure>
+      <figure class="arch a-left">
+        <div class="frame"><img src="assets/portrait-green.webp" width="900" height="1200" loading="lazy" alt="Ashy in an emerald dress and Thomas touching foreheads at golden hour"></div>
+        <figcaption class="script">Quietly, completely</figcaption>
+      </figure>
+    </section>
+
+    <!-- ───────── Where ───────── -->
+    <section class="where-sec lace-edges" aria-labelledby="where-h">
+      <h2 id="where-h" class="script title">Where</h2>
+      <div class="arch venue-arch">
+        <div class="frame"><img src="assets/venue-scene.webp" width="900" height="1125" loading="lazy" alt="Ashy twirling towards Thomas beside the river"></div>
+      </div>
+      <h3 class="venue-name" data-bind="venue.name">Kothamangalam</h3>
+      <p class="venue-address" data-bind="venue.address">Kothamangalam, Ernakulam, Kerala</p>
+      <div class="row"><a class="btn btn-gold" id="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Kothamangalam%2C+Kerala">Get directions</a></div>
+      <div class="map"><iframe id="map" title="Map of the wedding venue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </section>
+
+    <section class="dress-sec satin" id="dress" hidden aria-labelledby="dress-h">
+      <h2 id="dress-h" class="script title">Dress code</h2>
+      <ul class="swatches" id="swatches"></ul>
+    </section>
+
+    <section class="notes-sec paper" id="notes" hidden aria-label="Good to know"></section>
+
+    <!-- ───────── Reply ───────── -->
+    <section class="reply-sec paper lace-edges" id="reply" aria-labelledby="reply-h">
+      <h2 id="reply-h" class="script title">Will you join us?</h2>
+      <p class="sub">Send us your reply on WhatsApp</p>
+      <form id="rsvp" novalidate>
+        <label class="field"><span>Your full name</span>
+          <input name="name" type="text" autocomplete="name" enterkeyhint="next" required aria-describedby="name-err">
+        </label>
+        <p class="err" id="name-err" hidden>Please type your name so we know who is replying.</p>
+        <fieldset aria-describedby="go-err">
+          <legend>Will you come?</legend>
+          <label class="choice"><input type="radio" name="going" value="Yes, with pleasure"><span>Yes, with pleasure</span></label>
+          <label class="choice"><input type="radio" name="going" value="Sorry, I can't come"><span>Sorry, I can't come</span></label>
+          <label class="choice"><input type="radio" name="going" value="I'll confirm a little later"><span>I'll confirm a little later</span></label>
+        </fieldset>
+        <p class="err" id="go-err" hidden>Please choose one of the three answers.</p>
+        <div class="field guests"><span id="g-label">Number of guests</span>
+          <div class="stepper" role="group" aria-labelledby="g-label">
+            <button type="button" data-step="-1" aria-label="One guest fewer">−</button>
+            <output id="g-count">1</output>
+            <button type="button" data-step="1" aria-label="One guest more">+</button>
+          </div>
+        </div>
+        <label class="field"><span>A blessing for the couple (optional)</span>
+          <textarea name="wish" rows="3"></textarea>
+        </label>
+        <button class="btn btn-ruby" type="submit">Send reply on WhatsApp</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="closing satin">
+    <p class="families">We can't wait to celebrate with you</p>
+    <p class="script closing-names"><span data-bind="bride.short">Ashy</span> &amp; <span data-bind="groom.short">Thomas</span></p>
+    <p class="closing-full"><span data-bind="bride.full">Ashy Anna Tharthiose</span> and <span data-bind="groom.full">Thomas Eldho</span></p>
+    <p class="bigdate"><span>25</span><span>01</span><span>2027</span></p>
+    <div class="row">
+      <button class="btn btn-line" id="share" type="button">Share this invitation</button>
+      <button class="btn-text" id="replay" type="button">Watch the opening again</button>
+    </div>
+    <p class="status" id="share-status" role="status"></p>
+  </footer>
+
+  <a class="reply-pill btn btn-gold" id="reply-pill" href="#reply">Reply to the invitation</a>
+</div>
+
+<audio id="music" loop preload="none"></audio>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="opening.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
