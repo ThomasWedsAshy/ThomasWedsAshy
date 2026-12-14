@@ -71,7 +71,7 @@
 
   /* ── calendar pages, ending on the wedding month ── */
   const heart = '<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 29C6 21 1 15.500 1 9.500 1 4.800 4.600 1.500 8.800 1.500c3 0 5.600 1.700 7.200 4.300 1.600-2.600 4.200-4.300 7.200-4.300 4.200 0 7.800 3.300 7.800 8 0 6-5 11.500-15 19.500z"/></svg>';
-  const PAGES = 5;
+  const PAGES = 2; // the month before, then the wedding month
   for (let i = PAGES - 1; i >= 0; i--) {
     // appended last = on top, so the earliest month is added last
     const offset = PAGES - 1 - i;
