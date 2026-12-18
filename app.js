@@ -186,7 +186,7 @@
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
 
-    all(".day-sec .title, .day-sec .sub, .timeline li, .moments .title, .moments .arch, #where-h, .venue-arch, #reply-h")
+    all(".day-sec .title, .day-sec .sub, .timeline li, .moments .title, .moments-sub, .moments-bar, #where-h, .venue-arch, #blessing-h")
       .forEach((n) => { n.classList.add("rise"); seen.observe(n); });
 
     if (!reduced) gsap.to("#stage-copy", { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: { trigger: stage, start: "top top", end: "70% top", scrub: true } });
@@ -222,44 +222,227 @@
   if (document.readyState === "complete") choreograph();
   else addEventListener("DOMContentLoaded", choreograph);
 
-  /* ── floating reply button ── */
-  const pill = $("reply-pill");
-  const visible = new Set();
-  const gatekeeper = new IntersectionObserver((entries) => {
-    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-    pill.classList.toggle("show", visible.size === 0);
-  }, { threshold: 0.05 });
-  [stage, $("letter"), document.querySelector(".date-scroll"), $("reply"), document.querySelector(".closing")].forEach((n) => gatekeeper.observe(n));
+  /* ── keepsake folio ── */
+  function initMoments() {
+    const stage = $("moments-stage"), cards = all("#moments-stage .moment-card");
+    if (!stage || !cards.length) return;
 
-  /* ── reply ── */
-  const form = $("rsvp");
-  let guests = 1;
-  all(".stepper button").forEach((b) => b.addEventListener("click", () => {
-    guests = Math.min(10, Math.max(1, guests + Number(b.dataset.step)));
-    $("g-count").textContent = guests;
-  }));
+    const dots = $("moments-dots"), caption = $("moments-caption"), count = $("moments-count");
+    const lightbox = $("lightbox"), lightboxImage = document.querySelector(".lightbox-image");
+    const lightboxCaption = $("lightbox-caption"), lightboxCount = $("lightbox-count");
+    let active = 0, captionTimer, lastFocus = null, suppressCardClick = false;
+    const pad = (n) => String(n).padStart(2, "0");
+    const names = cards.map((card) => card.dataset.caption || card.querySelector("img").alt);
+    const imageFor = (index) => cards[index].querySelector("img");
+    const modulo = (n) => (n + cards.length) % cards.length;
+
+    cards.forEach((card, i) => {
+      card.querySelector(".moment-index").textContent = pad(i + 1);
+      card.querySelector(".moment-expand").setAttribute("aria-label", `View ${names[i]} full screen`);
+      const dot = el("button", "moment-dot");
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Show portrait ${pad(i + 1)}: ${names[i]}`);
+      dot.append(el("span"));
+      dot.addEventListener("click", () => changeTo(i));
+      dots.append(dot);
+    });
+    const dotButtons = Array.from(dots.children);
+
+    function paintStack() {
+      cards.forEach((card, i) => {
+        const distance = modulo(i - active);
+        card.classList.remove("pos-0", "pos-1", "pos-2", "pos-rest");
+        card.classList.add(distance === 0 ? "pos-0" : distance === 1 ? "pos-1" : distance === 2 ? "pos-2" : "pos-rest");
+        card.setAttribute("aria-label", `${distance === 0 ? "Open" : "Select"} portrait: ${names[i]}`);
+      });
+      dotButtons.forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
+      count.textContent = `${pad(active + 1)} / ${pad(cards.length)}`;
+      caption.classList.add("is-changing");
+      clearTimeout(captionTimer);
+      captionTimer = setTimeout(() => {
+        caption.textContent = names[active];
+        caption.classList.remove("is-changing");
+      }, 160);
+    }
+
+    function changeTo(index, direction) {
+      index = modulo(index);
+      if (index === active) return;
+      const old = cards[active];
+      const delta = direction || (modulo(index - active) <= cards.length / 2 ? 1 : -1);
+      old.classList.remove("is-leaving-left", "is-leaving-right");
+      old.classList.add(delta > 0 ? "is-leaving-left" : "is-leaving-right");
+      clearTimeout(old.leaveTimer);
+      old.leaveTimer = setTimeout(() => old.classList.remove("is-leaving-left", "is-leaving-right"), 700);
+      active = index;
+      paintStack();
+      if (!lightbox.hidden) paintLightbox();
+    }
+
+    $("moments-prev").addEventListener("click", () => changeTo(active - 1, -1));
+    $("moments-next").addEventListener("click", () => changeTo(active + 1, 1));
+
+    const lightboxClose = document.querySelector(".lightbox-close");
+    function paintLightbox() {
+      const image = imageFor(active);
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      lightboxCaption.textContent = names[active];
+      lightboxCount.textContent = `${pad(active + 1)} / ${pad(cards.length)}`;
+    }
+    function openLightbox() {
+      if (!lightbox || !lightboxImage) return;
+      lastFocus = document.activeElement;
+      paintLightbox();
+      lightbox.hidden = false;
+      root.classList.add("lightbox-open");
+      lightboxClose.focus();
+    }
+    function closeLightbox() {
+      lightbox.hidden = true;
+      root.classList.remove("lightbox-open");
+      if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+    }
+    lightboxClose.addEventListener("click", closeLightbox);
+    document.querySelector(".lightbox-prev").addEventListener("click", () => changeTo(active - 1, -1));
+    document.querySelector(".lightbox-next").addEventListener("click", () => changeTo(active + 1, 1));
+    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") { event.preventDefault(); closeLightbox(); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); changeTo(active - 1, -1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); changeTo(active + 1, 1); }
+    });
+    let lightboxStart = null;
+    lightbox.addEventListener("pointerdown", (event) => {
+      if (event.target.closest(".lightbox-figure")) lightboxStart = { x: event.clientX, y: event.clientY };
+    });
+    lightbox.addEventListener("pointerup", (event) => {
+      if (!lightboxStart) return;
+      const dx = event.clientX - lightboxStart.x, dy = event.clientY - lightboxStart.y;
+      lightboxStart = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.15) changeTo(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
+    lightbox.addEventListener("pointercancel", () => { lightboxStart = null; });
+
+    cards.forEach((card, i) => {
+      card.addEventListener("click", (event) => {
+        if (suppressCardClick) { suppressCardClick = false; return; }
+        if (event.target.closest(".moment-expand")) {
+          if (i !== active) changeTo(i);
+          openLightbox();
+        } else if (i === active) openLightbox();
+        else changeTo(i, (modulo(i - active) <= cards.length / 2) ? 1 : -1);
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
+        event.preventDefault();
+        if (i === active) openLightbox(); else changeTo(i);
+      });
+    });
+
+    let drag = null;
+    stage.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0 || event.target.closest("button")) return;
+      const card = event.target.closest(".moment-card");
+      if (!card || !card.classList.contains("pos-0")) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0, locked: false, card };
+    });
+    addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      if (!drag.locked) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dx) <= Math.abs(dy) * 1.15) return;
+        drag.locked = true;
+        stage.classList.add("is-dragging");
+        drag.card.setPointerCapture(event.pointerId);
+      }
+      event.preventDefault();
+      drag.dx = dx;
+      const rect = drag.card.getBoundingClientRect();
+      drag.card.style.transform = `translateX(calc(-50% + ${dx}px)) rotate(${dx * -.035}deg) scale(1.015)`;
+      drag.card.style.setProperty("--sx", `${Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100))}%`);
+      drag.card.style.setProperty("--sy", `${Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100))}%`);
+    }, { passive: false });
+    function endDrag(event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      const finished = drag;
+      drag = null;
+      stage.classList.remove("is-dragging");
+      finished.card.style.removeProperty("transform");
+      if (finished.locked) {
+        suppressCardClick = true;
+        setTimeout(() => { suppressCardClick = false; }, 80);
+        if (finished.dx < -55) changeTo(active + 1, 1);
+        else if (finished.dx > 55) changeTo(active - 1, -1);
+      }
+    }
+    addEventListener("pointerup", endDrag);
+    addEventListener("pointercancel", endDrag);
+
+    const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+    if (!reduced && finePointer.matches) {
+      cards.forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          if (!card.classList.contains("pos-0") || drag) return;
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width, y = (event.clientY - rect.top) / rect.height;
+          card.style.setProperty("--ry", `${(x - .5) * 5}deg`);
+          card.style.setProperty("--rx", `${(.5 - y) * 4}deg`);
+          card.style.setProperty("--sx", `${x * 100}%`);
+          card.style.setProperty("--sy", `${y * 100}%`);
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.removeProperty("--rx");
+          card.style.removeProperty("--ry");
+          card.style.setProperty("--sx", "50%");
+          card.style.setProperty("--sy", "22%");
+        });
+      });
+    }
+
+    paintStack();
+    if (reduced) stage.classList.add("fanned");
+    else new IntersectionObserver(([entry], observer) => {
+      if (entry.isIntersecting) { stage.classList.add("fanned"); observer.disconnect(); }
+    }, { threshold: 0.18 }).observe(stage);
+  }
+  initMoments();
+
+  /* ── floating blessing button ── */
+  const pill = $("reply-pill");
+  if (pill) {
+    const visible = new Set();
+    const gatekeeper = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      pill.classList.toggle("show", visible.size === 0);
+    }, { threshold: 0.05 });
+    [stage, $("letter"), document.querySelector(".date-scroll"), $("blessings"), document.querySelector(".closing")]
+      .filter(Boolean).forEach((n) => gatekeeper.observe(n));
+  }
+
+  /* ── blessings ── */
+  const form = $("blessing-form");
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
-    const going = data.get("going");
     const wish = String(data.get("wish") || "").trim();
     $("name-err").hidden = !!name;
-    $("go-err").hidden = !!going;
+    $("wish-err").hidden = !!wish;
     form.elements.name.setAttribute("aria-invalid", String(!name));
-    if (!name) return form.elements.name.focus();
-    if (!going) return form.querySelector('[name="going"]').focus();
+    form.elements.wish.setAttribute("aria-invalid", String(!wish));
+    if (!name || !wish) return form.elements[!name ? "name" : "wish"].focus();
     const lines = [
-      `Wedding reply for ${coupleShort}`,
-      `Name: ${name}`,
-      `Coming: ${going}`,
-      going.startsWith("Yes") ? `Guests: ${guests}` : "",
-      wish ? `Message: ${wish}` : "",
-    ].filter(Boolean);
-    const url = `https://wa.me/${C.rsvp.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(lines.join("\n"))}`;
-    $("status").textContent = "Opening WhatsApp. Press send there to deliver your reply.";
+      `Wedding blessing for ${coupleShort}`,
+      `From: ${name}`,
+      `Blessing: ${wish}`,
+    ];
+    const phone = (C.blessings?.whatsapp || C.rsvp?.whatsapp || "").replace(/\D/g, "");
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;
+    $("status").textContent = "Opening WhatsApp. Press send there to share your blessing.";
     if (!window.open(url, "_blank", "noopener")) {
-      // some in-app browsers return null even when the window opened, so only offer a link
       const a = el("a", "", "Tap here if WhatsApp did not open");
       a.href = url;
       $("status").append(document.createElement("br"), a);

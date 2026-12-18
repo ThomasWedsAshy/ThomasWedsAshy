@@ -170,18 +170,42 @@
     <!-- ───────── Photographs ───────── -->
     <section class="moments satin" aria-labelledby="moments-h">
       <h2 id="moments-h" class="script title">Our moments</h2>
-      <figure class="arch a-left">
-        <div class="frame"><img src="assets/portrait-road.webp" width="900" height="1200" loading="lazy" alt="Ashy in a ruby gown standing beside Thomas on a leafy lane"></div>
-        <figcaption class="script">Side by side</figcaption>
-      </figure>
-      <figure class="arch a-right">
-        <div class="frame"><img src="assets/portrait-close.webp" width="900" height="1200" loading="lazy" alt="Ashy and Thomas smiling together under a tree"></div>
-        <figcaption class="script">Two hearts, one story</figcaption>
-      </figure>
-      <figure class="arch a-left">
-        <div class="frame"><img src="assets/portrait-green.webp" width="900" height="1200" loading="lazy" alt="Ashy in an emerald dress and Thomas touching foreheads at golden hour"></div>
-        <figcaption class="script">Quietly, completely</figcaption>
-      </figure>
+      <p class="sub moments-sub">A few pages from our story</p>
+      <div class="moments-stage" id="moments-stage" aria-label="Portrait keepsake folio">
+        <figure class="moment-card" data-caption="Side by side" tabindex="0" role="button" aria-label="Open portrait: Side by side">
+          <div class="moment-frame">
+            <img class="moment-media" src="assets/portrait-road.webp" width="900" height="1200" loading="lazy" alt="Ashy in a ruby gown standing beside Thomas on a leafy lane">
+            <span class="moment-sheen" aria-hidden="true"></span><span class="moment-veil" aria-hidden="true"></span>
+            <span class="moment-index" aria-hidden="true">01</span>
+            <button class="moment-expand" type="button" aria-label="View Side by side full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+          </div>
+        </figure>
+        <figure class="moment-card" data-caption="Two hearts, one story" tabindex="0" role="button" aria-label="Open portrait: Two hearts, one story">
+          <div class="moment-frame">
+            <img class="moment-media" src="assets/portrait-close.webp" width="900" height="1200" loading="lazy" alt="Ashy and Thomas smiling together under a tree">
+            <span class="moment-sheen" aria-hidden="true"></span><span class="moment-veil" aria-hidden="true"></span>
+            <span class="moment-index" aria-hidden="true">02</span>
+            <button class="moment-expand" type="button" aria-label="View Two hearts, one story full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+          </div>
+        </figure>
+        <figure class="moment-card" data-caption="Quietly, completely" tabindex="0" role="button" aria-label="Open portrait: Quietly, completely">
+          <div class="moment-frame">
+            <img class="moment-media" src="assets/portrait-green.webp" width="900" height="1200" loading="lazy" alt="Ashy in an emerald dress and Thomas touching foreheads at golden hour">
+            <span class="moment-sheen" aria-hidden="true"></span><span class="moment-veil" aria-hidden="true"></span>
+            <span class="moment-index" aria-hidden="true">03</span>
+            <button class="moment-expand" type="button" aria-label="View Quietly, completely full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+          </div>
+        </figure>
+      </div>
+      <div class="moments-bar">
+        <button class="moment-arrow" id="moments-prev" type="button" aria-label="Previous portrait">‹</button>
+        <div class="moments-meta">
+          <p class="script moments-caption" id="moments-caption" aria-live="polite">Side by side</p>
+          <div class="moments-dots" id="moments-dots" aria-label="Choose a portrait"></div>
+          <p class="moments-count" id="moments-count">01 / 03</p>
+        </div>
+        <button class="moment-arrow" id="moments-next" type="button" aria-label="Next portrait">›</button>
+      </div>
     </section>
 
     <!-- ───────── Where ───────── -->
@@ -203,33 +227,20 @@
 
     <section class="notes-sec paper" id="notes" hidden aria-label="Good to know"></section>
 
-    <!-- ───────── Reply ───────── -->
-    <section class="reply-sec paper lace-edges" id="reply" aria-labelledby="reply-h">
-      <h2 id="reply-h" class="script title">Will you join us?</h2>
-      <p class="sub">Send us your reply on WhatsApp</p>
-      <form id="rsvp" novalidate>
-        <label class="field"><span>Your full name</span>
+    <!-- ───────── Blessings ───────── -->
+    <section class="blessing-sec paper lace-edges" id="blessings" aria-labelledby="blessing-h">
+      <h2 id="blessing-h" class="script title">Send your blessings</h2>
+      <p class="sub">Share a warm wish for Ashy &amp; Thomas</p>
+      <form id="blessing-form" novalidate>
+        <label class="field"><span>Your name</span>
           <input name="name" type="text" autocomplete="name" enterkeyhint="next" required aria-describedby="name-err">
         </label>
-        <p class="err" id="name-err" hidden>Please type your name so we know who is replying.</p>
-        <fieldset aria-describedby="go-err">
-          <legend>Will you come?</legend>
-          <label class="choice"><input type="radio" name="going" value="Yes, with pleasure"><span>Yes, with pleasure</span></label>
-          <label class="choice"><input type="radio" name="going" value="Sorry, I can't come"><span>Sorry, I can't come</span></label>
-          <label class="choice"><input type="radio" name="going" value="I'll confirm a little later"><span>I'll confirm a little later</span></label>
-        </fieldset>
-        <p class="err" id="go-err" hidden>Please choose one of the three answers.</p>
-        <div class="field guests"><span id="g-label">Number of guests</span>
-          <div class="stepper" role="group" aria-labelledby="g-label">
-            <button type="button" data-step="-1" aria-label="One guest fewer">−</button>
-            <output id="g-count">1</output>
-            <button type="button" data-step="1" aria-label="One guest more">+</button>
-          </div>
-        </div>
-        <label class="field"><span>A blessing for the couple (optional)</span>
-          <textarea name="wish" rows="3"></textarea>
+        <p class="err" id="name-err" hidden>Please type your name.</p>
+        <label class="field"><span>Your blessing</span>
+          <textarea name="wish" rows="4" required aria-describedby="wish-err" placeholder="A few heartfelt words..."></textarea>
         </label>
-        <button class="btn btn-ruby" type="submit">Send reply on WhatsApp</button>
+        <p class="err" id="wish-err" hidden>Please write a blessing for the couple.</p>
+        <button class="btn btn-ruby" type="submit">Send blessing on WhatsApp</button>
         <p class="status" id="status" role="status"></p>
       </form>
     </section>
@@ -247,11 +258,22 @@
     <p class="status" id="share-status" role="status"></p>
   </footer>
 
-  <a class="reply-pill btn btn-gold" id="reply-pill" href="#reply">Reply to the invitation</a>
+  <a class="reply-pill btn btn-gold" id="reply-pill" href="#blessings">Send a blessing</a>
 </div>
 
 <audio id="music" loop preload="none"></audio>
 <canvas class="hearts" id="hearts" aria-hidden="true"></canvas>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+  <button class="lightbox-close" type="button" aria-label="Close portrait">×</button>
+  <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous portrait">‹</button>
+  <figure class="lightbox-figure">
+    <div class="lightbox-frame"><img class="lightbox-image" alt=""></div>
+    <figcaption class="script lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next portrait">›</button>
+  <p class="lightbox-count" id="lightbox-count"></p>
+</div>
 
 <script defer src="config.js"></script>
 <script defer src="opening.js"></script>

@@ -147,7 +147,7 @@
     else { raf = 0; ctx.clearRect(0, 0, W, H); }
   }
 
-  const ignore = (target) => root.classList.contains("locked") || (target.closest && target.closest("input, textarea, iframe"));
+  const ignore = (target) => root.classList.contains("locked") || (target.closest && target.closest("input, textarea, iframe, .moments-stage, .lightbox"));
 
   function down(x, y, target) {
     if (ignore(target)) return;
