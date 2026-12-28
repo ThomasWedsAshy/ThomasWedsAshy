@@ -236,7 +236,7 @@ section { scroll-margin-top: 0; }
 
 /* ───────── The day ───────── */
 .day-sec { padding-inline: 1.5rem; }
-.rings { width: 110px; margin: 0 auto .5rem; fill: none; stroke: #a87d38; stroke-width: 2.5; }
+.rings { width: 110px; margin: 0 auto .5rem; fill: none; stroke: var(--gold-hi); stroke-width: 2.5; }
 .rings > * { stroke-dasharray: 180; stroke-dashoffset: 0; }
 .js .rings > * { stroke-dashoffset: 180; transition: stroke-dashoffset 1.6s var(--ease-out); }
 .js .rings.in > * { stroke-dashoffset: 0; }
@@ -245,12 +245,12 @@ section { scroll-margin-top: 0; }
 .timeline { list-style: none; max-width: 340px; margin: 2rem auto 0; }
 .timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 1rem; }
 .timeline .t { text-align: right; line-height: 1.1; padding-top: .35rem; }
-.timeline .t b { display: block; font-size: 1.6rem; color: var(--ruby); font-variant-numeric: lining-nums; }
+.timeline .t b { display: block; font-size: 1.6rem; color: var(--gold-hi); font-variant-numeric: lining-nums; }
 .timeline .t span { font-style: italic; }
-.timeline li > div { position: relative; border-left: 1px solid #b98d46; padding: 0 0 2rem 1.2rem; }
-.timeline li > div::before { content: ""; position: absolute; left: -6px; top: .8rem; width: 11px; height: 11px; transform: rotate(45deg); background: var(--ruby); }
+.timeline li > div { position: relative; border-left: 1px solid var(--gold); padding: 0 0 2rem 1.2rem; }
+.timeline li > div::before { content: ""; position: absolute; left: -6px; top: .8rem; width: 11px; height: 11px; transform: rotate(45deg); background: var(--gold-hi); }
 .timeline li:last-child > div { padding-bottom: 0; }
-.timeline h3 { font-size: 1.9rem; color: var(--ruby); }
+.timeline h3 { font-size: 1.9rem; color: var(--gold-hi); }
 
 /* ───────── Photographs ───────── */
 .moments { padding: 4.5rem 1.5rem 3.5rem; overflow: hidden; }
@@ -419,7 +419,7 @@ input:focus-visible, textarea:focus-visible { outline-color: var(--ruby); outlin
 .field input, .field textarea { display: block; }
 .field textarea { min-height: 7.5rem; }
 .field textarea::placeholder { color: #806b61; font-style: italic; opacity: .8; }
-.err { color: var(--ruby); font-weight: 600; font-size: 1rem; margin-top: -.6rem; }
+.err { color: #ffc2b8; font-weight: 600; font-size: 1rem; margin-top: -.6rem; }
 .status { text-align: center; font-style: italic; min-height: 1.5em; }
 
 /* ───────── Closing ───────── */
