@@ -22,7 +22,7 @@ html.locked, html.locked body { overflow: hidden; height: 100%; }
 body {
   margin: 0; color: var(--ivory);
   font: 500 1.125rem/1.55 var(--serif);
-  background: var(--wine) url("assets/satin.webp") center / cover;
+  background: var(--wine) url("assets/satin.webp") center center / cover no-repeat fixed;
 }
 img, svg, video, canvas { display: block; }
 img { max-width: 100%; }
@@ -32,7 +32,7 @@ button, a { touch-action: manipulation; }
 button { font: inherit; color: inherit; -webkit-user-select: none; user-select: none; }
 :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
 
-.page { width: var(--col); margin: 0 auto; position: relative; background: var(--wine); overflow-x: clip; }
+.page { width: var(--col); margin: 0 auto; position: relative; background: transparent; overflow-x: clip; }
 @media (min-width: 560px) { .page { box-shadow: 0 0 80px rgba(0,0,0,.8); } }
 
 .script { font-family: var(--script); font-weight: 400; line-height: 1.2; }
@@ -144,8 +144,10 @@ section { scroll-margin-top: 0; }
   background-image: radial-gradient(circle at 20% 15%, rgba(255,255,255,.8), transparent 45%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23c9a46a' stroke-width='.7' opacity='.28'%3E%3Cpath d='M45 20c8 12 8 18 0 25-8-7-8-13 0-25zM45 70c-8-12-8-18 0-25 8 7 8 13 0 25zM20 45c12-8 18-8 25 0-7 8-13 8-25 0zM70 45c-12 8-18 8-25 0 7-8 13-8 25 0z'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='90' cy='0' r='3'/%3E%3Ccircle cx='0' cy='90' r='3'/%3E%3Ccircle cx='90' cy='90' r='3'/%3E%3C/svg%3E");
 }
-.paper .title { color: var(--ruby); }
-.paper .sub { color: var(--ink); }
+.satin, .paper { background: transparent; }
+.paper { color: inherit; }
+.paper .title { color: var(--gold-hi); }
+.paper .sub { color: var(--gold); }
 
 /* scalloped gold lace along top and bottom */
 .lace-edges { position: relative; padding-block: 4.5rem !important; }
@@ -196,7 +198,7 @@ section { scroll-margin-top: 0; }
 }
 
 /* ───────── Date ───────── */
-.date-sec { background: radial-gradient(ellipse at 50% 30%, var(--velvet), var(--wine) 70%); padding: 4rem 0; }
+.date-sec { background: transparent; padding: 4rem 0; }
 .cal-wrap { position: relative; width: min(76%, 320px); margin: 1.75rem auto 0; }
 .tassel { position: absolute; z-index: 5; width: 36px; left: -26px; top: -4px; transform-origin: 50% 0; animation: swing 4s ease-in-out infinite alternate; }
 @keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
@@ -388,7 +390,7 @@ html.lightbox-open, html.lightbox-open body { overflow: hidden; }
 }
 
 /* ───────── Where ───────── */
-.where-sec { text-align: center; padding-inline: 1.5rem; background: radial-gradient(ellipse at 50% 25%, var(--velvet), var(--wine) 75%); }
+.where-sec { text-align: center; padding-inline: 1.5rem; background: transparent; }
 .venue-arch { width: 74%; margin: 1.75rem auto 0; }
 .venue-arch .frame { aspect-ratio: 4 / 5; }
 .venue-name { font-size: 2rem; font-weight: 600; color: var(--gold-hi); margin-top: 1.5rem; line-height: 1.2; }
