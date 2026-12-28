@@ -1,20 +1,29 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Ashy and Thomas//Wedding Invitation//EN
+PRODID:-//Dr. Ashy and Thomas//Wedding Invitation//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:ashy-thomas-20270125@thomaswedsashy
 DTSTAMP:20261214T000000Z
-DTSTART:20270125T050000Z
-DTEND:20270125T080000Z
-SUMMARY:Ashy & Thomas wedding
-LOCATION:Kothamangalam\, Ernakulam\, Kerala
-DESCRIPTION:The wedding of Ashy Anna Tharthiose and Thomas Eldho.
+DTSTART:20270125T090000Z
+DTEND:20270125T120000Z
+SUMMARY:Dr. Ashy & Thomas wedding
+LOCATION:Martha Mariyam Cathedral Valiyapally\, Kothamangalam
+DESCRIPTION:The wedding of Dr. Ashy Anna Tharthiose and Thomas Eldho.
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Ashy & Thomas wedding tomorrow
+DESCRIPTION:Dr. Ashy & Thomas wedding tomorrow
 END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ashy-thomas-reception-20270125@thomaswedsashy
+DTSTAMP:20261214T000000Z
+DTSTART:20270125T130000Z
+SUMMARY:Dr. Ashy & Thomas reception
+LOCATION:Mar Basil Convention Centre\, Kothamangalam
+URL:https://maps.app.goo.gl/x6aYf4zN61xXfP4YA
+DESCRIPTION:Reception from 6:30 pm onwards.
 END:VEVENT
 END:VCALENDAR

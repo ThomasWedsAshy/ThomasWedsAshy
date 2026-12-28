@@ -57,16 +57,16 @@
   }
 
   /* ── links ── */
-  const q = encodeURIComponent(C.venue.mapQuery);
-  $("directions").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
-  $("map").src = `https://maps.google.com/maps?q=${q}&z=13&output=embed`;
+  $("reception-directions").href = C.reception.mapUrl;
+  const receptionQuery = encodeURIComponent(C.reception.mapQuery);
+  $("reception-map").src = `https://maps.google.com/maps?q=${receptionQuery}&z=15&output=embed`;
   const stamp = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
   $("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
     action: "TEMPLATE",
     text: `${coupleShort} wedding`,
     dates: `${stamp(start)}/${stamp(end)}`,
-    location: C.venue.address,
-    details: `The wedding of ${C.bride.full} and ${C.groom.full}.`,
+    location: `${C.venue.name}, ${C.venue.address}`,
+    details: `The wedding of ${C.bride.full} and ${C.groom.full}. Reception from 6:30 pm onwards at ${C.reception.name}, ${C.reception.address}.`,
   });
 
   /* ── calendar pages, ending on the wedding month ── */

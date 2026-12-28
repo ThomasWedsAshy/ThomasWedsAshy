@@ -258,7 +258,6 @@
     resize();
     if (!gl) curtainCv.classList.add("fallback");
     raf = requestAnimationFrame(frame);
-    $("open-btn").focus({ preventScroll: true });
   }
 
   /* ── blowing on the glitter (optional, asks for the microphone) ── */
@@ -313,7 +312,6 @@
     const up = () => { down = false; last = null; };
     gate.addEventListener("pointerup", () => { up(); hooks.onGesture && hooks.onGesture(); });
     gate.addEventListener("pointercancel", up);
-    $("open-btn").addEventListener("click", open);
     $("blow-btn").addEventListener("click", () => { if (!micStop) listenForBlow(); });
     addEventListener("resize", () => { if (!done && !opening) resize(); });
   }

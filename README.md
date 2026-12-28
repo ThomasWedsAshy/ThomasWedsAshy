@@ -1,4 +1,4 @@
-# Ashy & Thomas: wedding invitation
+# Dr. Ashy & Thomas: wedding invitation
 
 Live address once published: https://thomaswedsashy.github.io/ThomasWedsAshy/
 

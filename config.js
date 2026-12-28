@@ -4,24 +4,27 @@
  * <meta> tags at the top of index.html (WhatsApp reads those for the preview).
  */
 window.INVITE = {
-  bride: { short: "Ashy", name: "Ashy Anna", full: "Ashy Anna Tharthiose" },
+  bride: { short: "Dr. Ashy", name: "Dr. Ashy Anna", full: "Dr. Ashy Anna Tharthiose" },
   groom: { short: "Thomas", name: "Thomas Eldho", full: "Thomas Eldho" },
 
   // Kerala time (+05:30)
-  start: "2027-01-25T10:30:00+05:30",
+  start: "2027-01-25T14:30:00+05:30",
   durationHours: 3,
 
   venue: {
-    name: "Kothamangalam",
-    address: "Kothamangalam, Ernakulam, Kerala",
-    // Put the church or hall name here for an exact pin, e.g. "St Mary's Church, Kothamangalam"
-    mapQuery: "Kothamangalam, Kerala",
+    name: "Martha Mariyam Cathedral Valiyapally",
+    address: "Kothamangalam",
+  },
+  reception: {
+    name: "Mar Basil Convention Centre",
+    address: "Kothamangalam",
+    mapUrl: "https://maps.app.goo.gl/x6aYf4zN61xXfP4YA",
+    mapQuery: "Mar Basil Convention Centre, Kothamangalam",
   },
 
-  // Add more rows when you know them, e.g.
-  // { time: "12:00", meridiem: "noon", title: "Reception", note: "Lunch at ... hall" }
   schedule: [
-    { time: "10:30", meridiem: "am", title: "Holy Matrimony", note: "The wedding ceremony, Kothamangalam" },
+    { time: "2:30", meridiem: "pm", title: "Holy Matrimony", note: "Martha Mariyam Cathedral Valiyapally, Kothamangalam" },
+    { time: "6:30", meridiem: "pm onwards", title: "Reception", note: "Mar Basil Convention Centre, Kothamangalam" },
   ],
 
   // Optional sections. They stay hidden while empty.
